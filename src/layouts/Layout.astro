@@ -13,6 +13,8 @@ import Intersect from '@components/common/Intersect.astro';
 
 import type { MetadataType } from '@types';
 
+import CursorHalo from '@components/widgets/CursorHalo.astro';
+
 export interface Props {
   metadata?: Partial<MetadataType>;
 }
@@ -21,7 +23,7 @@ const { metadata = {} } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr" class="min-w-xs scroll-smooth 2xl:text-xl">
+<html lang="en" dir="ltr" class="min-w-xs scroll-smooth text-[17px] 2xl:text-xl">
   <head>
     <!-- Meta Tags -->
     <meta charset="UTF-8" />
@@ -39,8 +41,13 @@ const { metadata = {} } = Astro.props;
     <Analytics />
   </head>
 
-  <body class="text-text bg-bg flex flex-col tracking-tight antialiased">
-    <slot />
+  <body class="text-text bg-bg flex flex-col leading-relaxed tracking-tight antialiased">
+    <CursorHalo />
+    <div
+      class="px-side-padding relative mx-auto min-h-screen w-full max-w-7xl py-12 font-sans md:py-16 lg:grid lg:grid-cols-[30rem_1fr] lg:gap-4 lg:py-0"
+    >
+      <slot />
+    </div>
 
     <Intersect />
   </body>

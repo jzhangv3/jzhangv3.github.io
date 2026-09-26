@@ -1,31 +1,58 @@
 ---
-import Layout from '@layouts/PageLayout.astro';
-import { getPermalink } from '@src/utils/permalinks';
+import Layout from '@layouts/Layout.astro';
+import ToggleTheme from '@components/common/ToggleTheme.astro';
+import { Icon } from 'astro-icon/components';
 ---
 
 <Layout metadata={{ title: 'Jimmy Zhang', useTitleTemplate: false }}>
-  <h1>Hello, World!</h1>
-  <p class="flex flex-col gap-2">
-    <span
-      >Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni minus dolore aspernatur cumque, maxime error sequi
-      vero voluptatibus? Aliquid repudiandae labore inventore adipisci itaque deserunt. Exercitationem doloremque
-      dolores soluta nam!</span
-    ><span
-      >Vero tempora, laboriosam dolorem repellat nobis reiciendis accusamus consectetur, voluptatem est distinctio,
-      expedita quas eligendi itaque vitae cumque? Velit tempore est distinctio rerum asperiores totam dolor id?
-      Mollitia, aliquam provident.</span
-    ><span
-      >Quidem, velit quas sapiente odit quod doloribus nulla, suscipit veniam dolor quo totam, praesentium repudiandae.
-      Nesciunt laboriosam eos ipsa placeat. Consequatur, nobis. Ullam dolorum illum reiciendis et minus quod aliquam.</span
-    ><span
-      >Perspiciatis praesentium, non ducimus asperiores laudantium nobis repudiandae fugiat, voluptatum perferendis
-      doloribus obcaecati illum labore quia natus, quae quidem facere accusantium cumque dolores ipsa est eum
-      voluptates! Consequuntur, possimus nesciunt?</span
-    ><span
-      >Animi reprehenderit quaerat voluptatibus neque molestiae quam, ipsum repudiandae debitis repellendus, totam
-      commodi laboriosam impedit veniam officia, minus vitae similique error. Sunt architecto quos tempora sapiente
-      cupiditate non quod corporis.</span
-    >
-  </p>
-  <p><a href={getPermalink('/project/')}>Project</a></p>
+  <a href="#content" class="sr-only focus:not-sr-only" aria-hidden="true">Skip to content</a>
+  <aside class="flex w-full scrollbar-none flex-col gap-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-20">
+    <h1 class="text-header -mt-1 leading-tight font-bold tracking-tight">Jimmy Zhang</h1>
+    <subtitle class="text-lg font-medium tracking-tight">Frontend Engineer</subtitle>
+    <p class="text-text-muted max-w-72">I collecting various design patterns scattered throughout the web.</p>
+    <div class="flex gap-4 pt-3.5">
+      <a href="https://github.com/jzhangv3" title="GitHub">
+        <Icon name="mingcute:github-line" class="h-6 w-6" />
+      </a>
+      <a href="https://www.linkedin.com/in/jzhangv3/" title="LinkedIn">
+        <Icon name="mingcute:linkedin-line" class="h-6 w-6" />
+      </a>
+      <ToggleTheme />
+    </div>
+  </aside>
+  <main id="content" class="flex w-full flex-col pt-16 lg:overflow-y-auto lg:py-20">
+    <section class="text-text-muted flex flex-col gap-4 text-justify">
+      <p>
+        Hello, I'm Jimmy Zhang and I like to clean designs, whether it be user interfaces or code architecture. I enjoy
+        exploring different design patterns and principles, and applying them to create intuitive and efficient
+        solutions.
+      </p>
+      <p>
+        Currently, I'm a Computer Science and Robotic undergraduate student at the <a
+          class="link"
+          href="https://umd.edu/">University of Maryland—College Park</a
+        >. In addition to my academic pursuits, I actively contribute to open-source tools that I use often like <a
+          class="link"
+          href="https://jupiterp.com"
+          target="_blank"
+          rel="noreferrer">Jupiterp</a
+        >, a UMD course planner.
+      </p>
+      <p>
+        In the past, I had the opportunity to intern at <a class="link" href="https://www.ssaihq.com/"
+          >Science Systems and Applications Inc. (SSAI)</a
+        >, where I developed my research practicum project comparing different interpolation methods to map air quality
+        and pollen levels. Additionally, I have participated in several hackathons to connect with peers and expand my
+        repertoire of skills.
+      </p>
+      <p>
+        In my spare time, I enjoy playing badminton, and catching up on some <a
+          href=""
+          class="text-text-muted hover:text-primary-hover"
+          target="_blank"
+          rel="noreferrer">ZZZ</a
+        >.
+      </p>
+    </section>
+  </main>
 </Layout>

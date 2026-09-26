@@ -1,0 +1,17 @@
+<div
+  id="cursor-halo"
+  class="pointer-events-none fixed top-0 left-0 z-30 h-150 w-150 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(254,152,0,0.05),transparent_70%)] transition-opacity duration-300 will-change-transform"
+>
+</div>
+
+<script>
+  const cursorHalo = document.getElementById('cursor-halo') as HTMLDivElement;
+
+  document.addEventListener('mousemove', (event) => {
+    const { clientX, clientY } = event;
+
+    requestAnimationFrame(() => {
+      cursorHalo.style.transform = `translate3d(${clientX}px, ${clientY}px, 0)`;
+    });
+  });
+</script>

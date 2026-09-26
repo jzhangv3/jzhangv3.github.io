@@ -29,6 +29,9 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   --color-warning: var(--warning);
   --color-error: var(--error);
   --color-special: var(--special);
+
+  --spacing-side-padding: clamp(1.5rem, calc(0.429rem + 5.357vw), 3rem);
+  --text-header: clamp(2.5rem, calc(2.136rem + 1.818vw), 3.5rem);
 }
 
 @layer base {
