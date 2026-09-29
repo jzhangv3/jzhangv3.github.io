@@ -7,11 +7,23 @@
 <script>
   const cursorHalo = document.getElementById('cursor-halo') as HTMLDivElement;
 
-  document.addEventListener('mousemove', (event) => {
+  function setHaloPosition(event: MouseEvent) {
     const { clientX, clientY } = event;
 
     requestAnimationFrame(() => {
       cursorHalo.style.transform = `translate3d(${clientX}px, ${clientY}px, 0)`;
     });
-  });
+  }
+
+  function handleResize() {
+    if (window.innerWidth >= 425) {
+      document.addEventListener('mousemove', setHaloPosition);
+    } else {
+      document.removeEventListener('mousemove', setHaloPosition);
+      cursorHalo.style.transform = `translate3d(0px, 0px, 0)`;
+    }
+  }
+
+  handleResize(); // Initial check on page load
+  window.addEventListener('resize', handleResize);
 </script>

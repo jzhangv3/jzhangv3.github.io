@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import './themes.css';
 
+@custom-variant intersect (&:not([no-intersect]));
+
 /***************************************************************
 Global Color Palette ===== https://shadcn-svelte.com/themes ====
 ***************************************************************/
@@ -81,5 +83,17 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   textarea:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  .sticky-header {
+    @apply sticky top-0 py-2 font-bold -mt-4 lg:hidden bg-bg/50 backdrop-blur-md z-10 -mx-side-padding px-side-padding;
+  }
+
+  .test {
+    @apply w-6 h-6 bg-blue-500 duration-300;
+
+    @variant intersect {
+      @apply bg-amber-600;
+    }
   }
 }
