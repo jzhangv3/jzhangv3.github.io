@@ -10,7 +10,6 @@ import Link from '@components/widgets/Link.astro';
   <a
     href="#content"
     class="bg-bg sr-only z-50 rounded-lg focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:p-2"
-    aria-hidden="true"
   >
     Skip to content
   </a>
@@ -18,7 +17,7 @@ import Link from '@components/widgets/Link.astro';
     class="px-side-padding flex w-full scrollbar-none flex-col gap-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-20"
   >
     <h1 class="text-header -mt-1 leading-tight font-bold tracking-tight">
-      <Link href="/" title="Jimmy Zhang">Jimmy Zhang</Link>
+      <Link href="/" title="Jimmy Zhang" isInternal>Jimmy Zhang</Link>
     </h1>
     <subtitle class="text-lg font-medium tracking-tight">Frontend Engineer</subtitle>
     <p class="text-text-muted max-w-72">I collecting various design patterns scattered throughout the web.</p>
@@ -46,28 +45,22 @@ import Link from '@components/widgets/Link.astro';
       </p>
       <p>
         Currently, I'm a Computer Science and Robotic undergraduate student at the
-        <Link href="https://umd.edu/" title="University of Maryland—College Park" isExternal>
-          University of Maryland—College Park
-        </Link>. In addition to my academic pursuits, I actively contribute to open-source tools that I use often like <Link
-          href="https://jupiterp.com"
-          title="Jupiterp"
-          isExternal
-        >
+        <Link href="https://umd.edu/"> University of Maryland—College Park </Link>. In addition to my academic pursuits,
+        I actively contribute to open-source tools that I use often like <Link href="https://jupiterp.com">
           Jupiterp
         </Link>
         , a UMD course planner.
       </p>
       <p>
         In the past, I had the opportunity to intern at
-        <Link href="https://www.ssaihq.com/" title="Science Systems and Applications Inc (SSAI)" isExternal>
-          Science Systems and Applications Inc (SSAI)
-        </Link>, where I developed my research practicum project comparing different interpolation methods to map air
-        quality and pollen levels. Additionally, I have participated in several hackathons to connect with peers and
-        expand my repertoire of skills.
+        <Link href="https://www.ssaihq.com/"> Science Systems and Applications Inc (SSAI) </Link>, where I developed my
+        research practicum project comparing different interpolation methods to map air quality and pollen levels.
+        Additionally, I have participated in several hackathons to connect with peers and expand my repertoire of
+        skills.
       </p>
       <p>
         In my spare time, I enjoy playing badminton, and catching up on some
-        <Link href="" class="text-text-muted hover:text-primary-hover" title="ZZZ" isExternal> ZZZ </Link>
+        <Link href="" class="text-text-muted hover:text-primary-hover" label="Zenless Zone Zero"> ZZZ </Link>
       </p>
     </section>
     <section class="text-text-muted flex flex-col gap-4">
@@ -80,7 +73,7 @@ import Link from '@components/widgets/Link.astro';
         <li>
           <CardExperience
             company="SSAI"
-            title="Research Practicum"
+            position="Research Practicum"
             link="https://www.ssaihq.com/"
             otherLinks={[{ name: 'SSAI', href: 'https://www.ssaihq.com/' }]}
             startDate="2022-09"
@@ -92,8 +85,8 @@ import Link from '@components/widgets/Link.astro';
         <li>
           <CardExperience
             company="UMD"
-            title="Undergraduate Researcher"
-            otherTitles={['Computer Science', 'Robotic']}
+            position="Undergraduate Researcher"
+            otherPositions={['Computer Science', 'Robotic']}
             link="https://umd.edu/"
             otherLinks={[{ name: 'UMD', href: 'https://umd.edu/' }]}
             startDate="2021-02"

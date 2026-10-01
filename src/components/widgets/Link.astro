@@ -4,22 +4,41 @@ import { getCanonical } from '@utils/permalinks';
 
 interface Props extends HTMLAttributes<'a'> {
   href: string;
-  isExternal?: boolean;
-  title: string;
+  isInternal?: boolean;
+  title?: string | null;
+  label?: string | null;
+  basic?: boolean;
 }
 
-const { href, class: className, isExternal = href.startsWith('http'), title, ...rest } = Astro.props;
+const {
+  href,
+  class: className,
+  isInternal = !href.startsWith('http'),
+  title = '',
+  label = '',
+  basic = false,
+  ...rest
+} = Astro.props;
 
-const resolvedHref = !isExternal ? getCanonical(href) : href;
+const resolvedHref = isInternal ? getCanonical(href) : href;
+
+let resolvedLabel = isInternal ? label : label || title || '';
+if (!isInternal && !basic) {
+  if (!resolvedLabel) {
+    resolvedLabel = `${(await Astro.slots.render('default')).replace(/<[^>]*>/g, '').trim()} (opens in a new tab)`;
+  } else {
+    resolvedLabel = `${resolvedLabel} (opens in a new tab)`;
+  }
+}
 ---
 
 <a
-  aria-label={isExternal ? `${title} (opens in a new tab)` : title}
   class={className}
   href={resolvedHref}
-  rel={isExternal ? 'noopener noreferrer' : undefined}
-  target={isExternal ? '_blank' : undefined}
-  title={title}
+  rel={!isInternal ? 'noopener noreferrer' : undefined}
+  target={!isInternal ? '_blank' : undefined}
+  {...title ? { title: title } : {}}
+  {...resolvedLabel ? { 'aria-label': resolvedLabel } : {}}
   {...rest}
 >
   <slot />

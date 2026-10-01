@@ -4,19 +4,28 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'a'> {
   header?: string;
-  title: string;
+  content: string;
   href: string;
-  isExternal?: boolean;
+  isInternal?: boolean;
+  basic?: boolean;
 }
 
-const { header = '', title, href, isExternal = href.startsWith('http'), class: className, ...rest } = Astro.props;
+const {
+  header = '',
+  content = '',
+  href,
+  isInternal = !href.startsWith('http'),
+  class: className,
+  ...rest
+} = Astro.props;
+const resolvedLabel = header ? `${header} at ${content}` : content;
 ---
 
-<Link href={href} class:list={['group', className]} isExternal={isExternal} title={title} {...rest}>
+<Link href={href} class:list={['group', className]} isInternal={isInternal} label={resolvedLabel} {...rest}>
   {header && <span>{header}</span>}
   <span class="items-center">
     {header && ' @ '}
-    {title}
+    {content}
     <!-- pr-5 for a clean outline when the link is hovered -->
     <span class="relative pr-5">
       <svg

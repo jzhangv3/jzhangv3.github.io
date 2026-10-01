@@ -6,8 +6,8 @@ import Date from '@components/widgets/Date.astro';
 interface Props {
   company: string;
 
-  title: string;
-  otherTitles?: string[];
+  position: string;
+  otherPositions?: string[];
 
   link: string;
   otherLinks?: { name: string; href: string }[];
@@ -21,8 +21,8 @@ interface Props {
 
 const {
   company,
-  title,
-  otherTitles = [],
+  position,
+  otherPositions = [],
   link,
   otherLinks = [],
   startDate,
@@ -37,14 +37,14 @@ const {
     <Date date={startDate} endDate={endDate} />
   </header>
   <h3 class="text-lg font-bold" aria-hidden="true">
-    <LinkArrow href={link} header={title} title={company} isExternal />
+    <LinkArrow href={link} header={position} content={company} />
     {
-      otherTitles.length > 0 && (
+      otherPositions.length > 0 && (
         // For each
-        <div aria-label="Other titles" class="text-text-muted text-sm font-normal">
-          {otherTitles.map((otherTitle, index) => (
+        <div aria-label="Other positions" class="text-text-muted text-sm font-normal">
+          {otherPositions.map((otherPosition, index) => (
             <span data-index={index} class="items-center">
-              {otherTitle}
+              {otherPosition}
             </span>
           ))}
         </div>
@@ -56,7 +56,7 @@ const {
     otherLinks.length > 0 && (
       <div class="flex flex-wrap gap-2">
         {otherLinks.map((otherLink) => (
-          <Link href={otherLink.href} title={otherLink.name} isExternal>
+          <Link href={otherLink.href} title={otherLink.name}>
             {otherLink.name}
           </Link>
         ))}
