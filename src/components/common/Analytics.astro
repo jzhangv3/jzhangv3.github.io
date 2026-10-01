@@ -4,7 +4,7 @@ const id = SITE.googleAnalytics;
 ---
 
 {id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />}
-<script define:vars={{ id }}>
+<script define:vars={{ id }} is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     // eslint-disable-next-line prefer-rest-params

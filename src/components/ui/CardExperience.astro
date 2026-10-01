@@ -1,0 +1,75 @@
+---
+import LinkArrow from '@components/ui/LinkArrow.astro';
+import Link from '@components/widgets/Link.astro';
+import Date from '@components/widgets/Date.astro';
+
+interface Props {
+  company: string;
+
+  title: string;
+  otherTitles?: string[];
+
+  link: string;
+  otherLinks?: { name: string; href: string }[];
+
+  startDate: string;
+  endDate: string;
+
+  description: string;
+  tags?: string[];
+}
+
+const {
+  company,
+  title,
+  otherTitles = [],
+  link,
+  otherLinks = [],
+  startDate,
+  endDate,
+  description,
+  tags = [],
+} = Astro.props as Props;
+---
+
+<div class="bg-border -mx-4 flex flex-col gap-2 rounded-lg p-4 md:-mx-6 md:px-6">
+  <header class="text-text-muted text-sm font-semibold uppercase">
+    <Date date={startDate} endDate={endDate} />
+  </header>
+  <h3 class="text-lg font-bold" aria-hidden="true">
+    <LinkArrow href={link} header={title} title={company} isExternal />
+    {
+      otherTitles.length > 0 && (
+        // For each
+        <div aria-label="Other titles" class="text-text-muted text-sm font-normal">
+          {otherTitles.map((otherTitle, index) => (
+            <span data-index={index} class="items-center">
+              {otherTitle}
+            </span>
+          ))}
+        </div>
+      )
+    }
+  </h3>
+  <p>{description}</p>
+  {
+    otherLinks.length > 0 && (
+      <div class="flex flex-wrap gap-2">
+        {otherLinks.map((otherLink) => (
+          <Link href={otherLink.href} title={otherLink.name} isExternal>
+            {otherLink.name}
+          </Link>
+        ))}
+      </div>
+    )
+  }
+  {
+    tags.length > 0 && (
+      <div class="mt-2 flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <span class="bg-primary/10 text-primary rounded-full px-3 py-1.5 text-xs font-medium">{tag}</span>
+        ))}
+      </div>
+    )
+  }
+</div>

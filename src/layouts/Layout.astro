@@ -23,7 +23,7 @@ const { metadata = {} } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr" class="min-w-xs scroll-smooth text-[17px] 2xl:text-xl">
+<html lang="en" dir="ltr" class="min-w-xs scroll-smooth 2xl:text-xl">
   <head>
     <!-- Meta Tags -->
     <meta charset="UTF-8" />
@@ -44,7 +44,7 @@ const { metadata = {} } = Astro.props;
   <body class="text-text bg-bg flex flex-col leading-relaxed tracking-tight antialiased">
     <CursorHalo />
     <div
-      class="px-side-padding relative mx-auto min-h-screen w-full max-w-7xl py-12 font-sans md:py-16 lg:grid lg:grid-cols-[30rem_1fr] lg:gap-4 lg:py-0"
+      class="relative mx-auto min-h-screen w-full max-w-7xl py-12 font-sans md:py-16 lg:grid lg:grid-cols-[30rem_1fr] lg:py-0"
     >
       <slot />
     </div>

@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'span'> {
+  date: string;
+  endDate?: string;
+}
+
+const { date, endDate, class: className, ...rest } = Astro.props;
+
+const formatDate = (dateStr: string): string => {
+  const parsedDate = new Date(dateStr);
+  if (isNaN(parsedDate.getTime())) {
+    throw new Error(`Invalid date format: "${dateStr}"`);
+  }
+  return parsedDate.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+  });
+};
+
+const formattedDate = formatDate(date);
+
+let formattedEndDate = '';
+if (endDate) {
+  formattedEndDate = endDate.toLowerCase() === 'present' ? 'Present' : formatDate(endDate);
+}
+
+const displayRange = endDate ? `${formattedDate} – ${formattedEndDate}` : formattedDate;
+const ariaRange = endDate ? `${formattedDate} to ${formattedEndDate}` : formattedDate;
+---
+
+<span class={className} {...rest} aria-label={ariaRange}>
+  {displayRange}
+</span>

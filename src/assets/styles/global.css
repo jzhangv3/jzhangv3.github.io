@@ -32,8 +32,9 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   --color-error: var(--error);
   --color-special: var(--special);
 
-  --spacing-side-padding: clamp(1.5rem, calc(0.429rem + 5.357vw), 3rem);
-  --text-header: clamp(2.5rem, calc(2.136rem + 1.818vw), 3.5rem);
+  /* Clamp(### at 320px to ### at 1200px) */
+  --spacing-side-padding: clamp(24px, calc(0.429rem + 5.357vw), 48px);
+  --text-header: clamp(40px, calc(2.136rem + 1.818vw), 56px);
 }
 
 @layer base {
@@ -83,17 +84,5 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   textarea:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-  }
-
-  .sticky-header {
-    @apply sticky top-0 py-2 font-bold -mt-4 lg:hidden bg-bg/50 backdrop-blur-md z-10 -mx-side-padding px-side-padding;
-  }
-
-  .test {
-    @apply w-6 h-6 bg-blue-500 duration-300;
-
-    @variant intersect {
-      @apply bg-amber-600;
-    }
   }
 }

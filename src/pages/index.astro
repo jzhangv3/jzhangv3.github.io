@@ -2,83 +2,117 @@
 import Layout from '@layouts/Layout.astro';
 import ToggleTheme from '@components/common/ToggleTheme.astro';
 import { Icon } from 'astro-icon/components';
+import CardExperience from '@components/ui/CardExperience.astro';
+import Link from '@components/widgets/Link.astro';
 ---
 
 <Layout metadata={{ title: 'Jimmy Zhang', useTitleTemplate: false }}>
-  <a href="#content" class="sr-only focus:not-sr-only" aria-hidden="true">Skip to content</a>
-  <aside class="flex w-full scrollbar-none flex-col gap-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-20">
-    <h1 class="text-header -mt-1 leading-tight font-bold tracking-tight">Jimmy Zhang</h1>
+  <a
+    href="#content"
+    class="bg-bg sr-only z-50 rounded-lg focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:p-2"
+    aria-hidden="true"
+  >
+    Skip to content
+  </a>
+  <aside
+    class="px-side-padding flex w-full scrollbar-none flex-col gap-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-20"
+  >
+    <h1 class="text-header -mt-1 leading-tight font-bold tracking-tight">
+      <Link href="/" title="Jimmy Zhang">Jimmy Zhang</Link>
+    </h1>
     <subtitle class="text-lg font-medium tracking-tight">Frontend Engineer</subtitle>
     <p class="text-text-muted max-w-72">I collecting various design patterns scattered throughout the web.</p>
     <div class="flex gap-4 pt-3.5">
-      <a href="https://github.com/jzhangv3" title="GitHub">
+      <Link href="https://github.com/jzhangv3" title="GitHub">
         <Icon name="mingcute:github-line" class="h-6 w-6" />
-      </a>
-      <a href="https://www.linkedin.com/in/jzhangv3/" title="LinkedIn">
+      </Link>
+      <Link href="https://www.linkedin.com/in/jzhangv3/" title="LinkedIn">
         <Icon name="mingcute:linkedin-line" class="h-6 w-6" />
-      </a>
+      </Link>
       <ToggleTheme />
     </div>
   </aside>
-  <main id="content" class="flex w-full flex-col gap-16 pt-16 lg:overflow-y-auto lg:py-20">
+  <main id="content" class="px-side-padding flex w-full flex-col gap-16 max-lg:mt-16 lg:overflow-y-auto lg:py-20">
     <section class="text-text-muted flex flex-col gap-4">
-      <h2 class="sticky-header">ABOUT</h2>
+      <h2
+        class="bg-bg/50 -mx-side-padding px-side-padding sticky top-0 z-10 -mb-3 py-3 font-bold uppercase backdrop-blur-md lg:sr-only"
+      >
+        About
+      </h2>
       <p>
         Hello, I'm Jimmy Zhang and I like to clean designs, whether it be user interfaces or code architecture. I enjoy
         exploring different design patterns and principles, and applying them to create intuitive and efficient
         solutions.
       </p>
       <p>
-        Currently, I'm a Computer Science and Robotic undergraduate student at the <a
-          class="link"
-          href="https://umd.edu/">University of Maryland—College Park</a
-        >. In addition to my academic pursuits, I actively contribute to open-source tools that I use often like <a
-          class="link"
+        Currently, I'm a Computer Science and Robotic undergraduate student at the
+        <Link href="https://umd.edu/" title="University of Maryland—College Park" isExternal>
+          University of Maryland—College Park
+        </Link>. In addition to my academic pursuits, I actively contribute to open-source tools that I use often like <Link
           href="https://jupiterp.com"
-          target="_blank"
-          rel="noreferrer">Jupiterp</a
-        >, a UMD course planner.
-      </p>
-      <p>
-        In the past, I had the opportunity to intern at <a class="link" href="https://www.ssaihq.com/"
-          >Science Systems and Applications Inc. (SSAI)</a
-        >, where I developed my research practicum project comparing different interpolation methods to map air quality
-        and pollen levels. Additionally, I have participated in several hackathons to connect with peers and expand my
-        repertoire of skills.
-      </p>
-      <p>
-        In my spare time, I enjoy playing badminton, and catching up on some <a
-          href=""
-          class="text-text-muted hover:text-primary-hover"
-          target="_blank"
-          rel="noreferrer">ZZZ</a
-        >.
-      </p>
-    </section>
-    <div class="test intersect intersect-once intersect-full"></div>
-    <section class="text-text-muted flex flex-col gap-4">
-      <h2 class="sticky-header">PROJECTS</h2>
-      <p>
-        <span
-          >Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque aliquam doloremque aut provident animi,
-          officiis nam enim quas cumque perferendis quasi voluptas. Atque voluptates iusto non illo officiis facere
-          modi!</span
-        ><span
-          >Eum architecto id nostrum natus, commodi, quo expedita rem aperiam suscipit soluta ratione dolores velit,
-          unde beatae! Fugit officia cumque totam provident nesciunt quaerat unde iste? Quas illum repellat obcaecati!</span
-        ><span
-          >Illum cupiditate reiciendis minus doloremque omnis autem, praesentium dignissimos suscipit maxime doloribus
-          at minima possimus sed ad natus aut voluptatum accusantium atque numquam facere eius unde. Aliquid accusantium
-          distinctio cupiditate?</span
-        ><span
-          >Numquam dolore dicta deserunt quas eveniet. Eum harum odit autem dolore nemo libero quaerat, optio adipisci,
-          suscipit neque sed. Ipsam animi harum autem nam illum vitae officiis aspernatur nobis corrupti.</span
-        ><span
-          >Voluptatum natus hic ullam sit dignissimos itaque nam accusantium, necessitatibus accusamus cupiditate.
-          Veniam officiis itaque vel soluta est labore laborum ad corporis quod quo. Similique sapiente explicabo eius
-          aperiam nesciunt!</span
+          title="Jupiterp"
+          isExternal
         >
+          Jupiterp
+        </Link>
+        , a UMD course planner.
+      </p>
+      <p>
+        In the past, I had the opportunity to intern at
+        <Link href="https://www.ssaihq.com/" title="Science Systems and Applications Inc (SSAI)" isExternal>
+          Science Systems and Applications Inc (SSAI)
+        </Link>, where I developed my research practicum project comparing different interpolation methods to map air
+        quality and pollen levels. Additionally, I have participated in several hackathons to connect with peers and
+        expand my repertoire of skills.
+      </p>
+      <p>
+        In my spare time, I enjoy playing badminton, and catching up on some
+        <Link href="" class="text-text-muted hover:text-primary-hover" title="ZZZ" isExternal> ZZZ </Link>
       </p>
     </section>
+    <section class="text-text-muted flex flex-col gap-4">
+      <h2
+        class="bg-bg/50 -mx-side-padding px-side-padding sticky top-0 z-10 -mb-3 py-3 font-bold uppercase backdrop-blur-md lg:sr-only"
+      >
+        Experience
+      </h2>
+      <ol class="flex flex-col gap-4">
+        <li>
+          <CardExperience
+            company="SSAI"
+            title="Research Practicum"
+            link="https://www.ssaihq.com/"
+            otherLinks={[{ name: 'SSAI', href: 'https://www.ssaihq.com/' }]}
+            startDate="2022-09"
+            endDate="2023-02"
+            description="Developed a research practicum project comparing different interpolation methods to map air quality and pollen levels."
+            tags={['Python', 'Data Analysis', 'GIS']}
+          />
+        </li>
+        <li>
+          <CardExperience
+            company="UMD"
+            title="Undergraduate Researcher"
+            otherTitles={['Computer Science', 'Robotic']}
+            link="https://umd.edu/"
+            otherLinks={[{ name: 'UMD', href: 'https://umd.edu/' }]}
+            startDate="2021-02"
+            endDate="2022-01"
+            description="Conducted research on the effects of different interpolation methods on air quality and pollen level mapping."
+            tags={['Research', 'Data Analysis', 'GIS']}
+          />
+        </li>
+      </ol>
+      <!-- TODO -->
+    </section>
+    <section class="text-text-muted flex flex-col gap-4">
+      <h2
+        class="bg-bg/50 -mx-side-padding px-side-padding sticky top-0 z-10 -mb-3 py-3 font-bold uppercase backdrop-blur-md lg:sr-only"
+      >
+        Projects
+      </h2>
+      <!-- TODO -->
+    </section>
+    <footer class="bg-border h-8"><!-- footer --></footer>
   </main>
 </Layout>

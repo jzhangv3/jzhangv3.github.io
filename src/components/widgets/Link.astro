@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { getCanonical } from '@utils/permalinks';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  isExternal?: boolean;
+  title: string;
+}
+
+const { href, class: className, isExternal = href.startsWith('http'), title, ...rest } = Astro.props;
+
+const resolvedHref = !isExternal ? getCanonical(href) : href;
+---
+
+<a
+  aria-label={isExternal ? `${title} (opens in a new tab)` : title}
+  class={className}
+  href={resolvedHref}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+  target={isExternal ? '_blank' : undefined}
+  title={title}
+  {...rest}
+>
+  <slot />
+</a>
