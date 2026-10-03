@@ -1,29 +1,52 @@
 <div
   id="cursor-halo"
-  class="pointer-events-none fixed top-0 left-0 z-30 h-150 w-150 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(254,152,0,0.05),transparent_70%)] transition-opacity duration-300 will-change-transform"
+  class="pointer-events-none fixed top-0 left-0 z-30 h-150 w-150 bg-[radial-gradient(circle,rgba(254,152,0,0.05),transparent_70%)] opacity-100 transition-[opacity,transform] duration-500 ease-out will-change-transform"
+  style="transform: translate3d(0px, 0px, 0) translate(-50%, -50%);"
 >
 </div>
 
-<script>
-  const cursorHalo = document.getElementById('cursor-halo') as HTMLDivElement;
+<script lang="ts">
+  const cursorHalo = document.getElementById('cursor-halo');
+  let rafId = null;
 
-  function setHaloPosition(event: MouseEvent) {
-    const { clientX, clientY } = event;
+  function updateHalo(clientX, clientY) {
+    if (!cursorHalo) return;
 
-    requestAnimationFrame(() => {
-      cursorHalo.style.transform = `translate3d(${clientX}px, ${clientY}px, 0)`;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+    }
+
+    rafId = requestAnimationFrame(() => {
+      if (!cursorHalo) return;
+
+      // Permanently lock at (0,0) if the screen width is less than 425px
+      if (window.innerWidth < 425) {
+        cursorHalo.style.transform = `translate3d(0px, 0px, 0) translate(-50%, -50%)`;
+      } else {
+        cursorHalo.style.transform = `translate3d(${clientX}px, ${clientY}px, 0) translate(-50%, -50%)`;
+      }
     });
   }
 
-  function handleResize() {
-    if (window.innerWidth >= 425) {
-      document.addEventListener('mousemove', setHaloPosition);
-    } else {
-      document.removeEventListener('mousemove', setHaloPosition);
-      cursorHalo.style.transform = `translate3d(0px, 0px, 0)`;
-    }
-  }
+  if (cursorHalo) {
+    // 1. Handle traditional mouse movement
+    document.addEventListener(
+      'mousemove',
+      (e) => {
+        updateHalo(e.clientX, e.clientY);
+      },
+      { passive: true }
+    );
 
-  handleResize(); // Initial check on page load
-  window.addEventListener('resize', handleResize);
+    // 2. Handle finger drags on tablets like iPads
+    document.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length > 0) {
+          updateHalo(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: true }
+    );
+  }
 </script>

@@ -8,6 +8,7 @@ interface Props extends HTMLAttributes<'a'> {
   href: string;
   isInternal?: boolean;
   basic?: boolean;
+  insetBlock?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   content = '',
   href,
   isInternal = !href.startsWith('http'),
+  insetBlock = false,
   class: className,
   ...rest
 } = Astro.props;
@@ -44,4 +46,11 @@ const resolvedLabel = header ? `${header} at ${content}` : content;
       >
     </span>
   </span>
+  {
+    insetBlock && (
+      <span class="group-hover:border-primary/50 group-focus:border-primary/50 absolute -inset-1 hidden rounded-lg border-2 border-transparent transition-colors md:block">
+        {' '}
+      </span>
+    )
+  }
 </Link>

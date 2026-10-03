@@ -32,44 +32,48 @@ const {
 } = Astro.props as Props;
 ---
 
-<div class="bg-border -mx-4 flex flex-col gap-2 rounded-lg p-4 md:-mx-6 md:px-6">
+<div class="bg-border relative -mx-4 grid gap-1 rounded-lg p-4 md:-mx-6 md:grid-cols-[10rem_1fr] md:px-6">
   <header class="text-text-muted text-sm font-semibold uppercase">
-    <Date date={startDate} endDate={endDate} />
+    <Date date={startDate} endDate={endDate} class="md:tracking-wide" />
   </header>
-  <h3 class="text-lg font-bold" aria-hidden="true">
-    <LinkArrow href={link} header={position} content={company} />
+  <div class="flex flex-col gap-1">
+    <div>
+      <h3 class="text-lg leading-tight font-semibold">
+        <LinkArrow href={link} header={position} content={company} insetBlock={true} />
+      </h3>
+      {
+        otherPositions.length > 0 && (
+          // For each
+          <div aria-label="Other positions" class="text-text-muted/90 text-md font-semibold">
+            {otherPositions.map((otherPosition, index) => (
+              <span data-index={index} class="block items-center">
+                {otherPosition}
+              </span>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    <p>{description}</p>
     {
-      otherPositions.length > 0 && (
-        // For each
-        <div aria-label="Other positions" class="text-text-muted text-sm font-normal">
-          {otherPositions.map((otherPosition, index) => (
-            <span data-index={index} class="items-center">
-              {otherPosition}
-            </span>
+      otherLinks.length > 0 && (
+        <div class="flex flex-wrap gap-2">
+          {otherLinks.map((otherLink) => (
+            <Link href={otherLink.href} title={otherLink.name} class="z-1">
+              {otherLink.name}
+            </Link>
           ))}
         </div>
       )
     }
-  </h3>
-  <p>{description}</p>
-  {
-    otherLinks.length > 0 && (
-      <div class="flex flex-wrap gap-2">
-        {otherLinks.map((otherLink) => (
-          <Link href={otherLink.href} title={otherLink.name}>
-            {otherLink.name}
-          </Link>
-        ))}
-      </div>
-    )
-  }
-  {
-    tags.length > 0 && (
-      <div class="mt-2 flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <span class="bg-primary/10 text-primary rounded-full px-3 py-1.5 text-xs font-medium">{tag}</span>
-        ))}
-      </div>
-    )
-  }
+    {
+      tags.length > 0 && (
+        <div class="mt-2 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span class="bg-primary/10 text-primary rounded-full px-3 py-1.5 text-xs font-medium">{tag}</span>
+          ))}
+        </div>
+      )
+    }
+  </div>
 </div>

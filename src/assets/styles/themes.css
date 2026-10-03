@@ -4,9 +4,9 @@
   --text: var(--color-stone-950);
   --text-muted: var(--color-stone-800);
 
-  --bg: var(--color-stone-100);
+  --bg: var(--color-stone-300);
   --border: var(--color-stone-200);
-  --outline: var(--color-stone-300);
+  --outline: var(--color-stone-100);
 
   --primary: var(--color-amber-600);
   --primary-hover: var(--color-amber-800);
@@ -20,7 +20,7 @@
 
 .dark {
   --text: var(--color-stone-100);
-  --text-muted: var(--color-stone-300);
+  --text-muted: var(--color-stone-400);
 
   --bg: var(--color-stone-900);
   --border: var(--color-stone-800);
