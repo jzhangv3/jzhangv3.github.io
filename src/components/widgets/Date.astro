@@ -6,28 +6,44 @@ interface Props extends HTMLAttributes<'span'> {
   endDate?: string;
 }
 
-const { date, endDate, class: className, ...rest } = Astro.props;
+const YYYY_MM = /^\d{4}-(0[1-9]|1[0-2])$/;
+const LOCALE = 'en-US';
+const PRESENT_LABEL = 'Present';
 
-const formatDate = (dateStr: string): string => {
-  const parsedDate = new Date(dateStr);
-  if (isNaN(parsedDate.getTime())) {
-    throw new Error(`Invalid date format: "${dateStr}"`);
+// Hoisted outside component execution so formatters are created once per build
+const shortFormatter = new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short', timeZone: 'UTC' });
+const longFormatter = new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'long', timeZone: 'UTC' });
+
+const format = (val: string, allowPresent = false) => {
+  const s = val.trim();
+  if (allowPresent && s.toLowerCase() === 'present') {
+    return { raw: '9999-99', display: PRESENT_LABEL, aria: PRESENT_LABEL };
   }
-  return parsedDate.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-  });
+  if (!YYYY_MM.test(s)) {
+    throw new Error(`\x1b[31mInvalid date: "${val}". Expected "YYYY-MM"${allowPresent ? ' or "Present"' : ''}\x1b[0m`);
+  }
+
+  // Use UTC noon to avoid timezone shifts rolling the month backward
+  const parsedDate = new Date(`${s}-15T12:00:00Z`);
+
+  return {
+    raw: s,
+    display: shortFormatter.format(parsedDate),
+    aria: longFormatter.format(parsedDate),
+  };
 };
 
-const formattedDate = formatDate(date);
+const { date, endDate, class: className, ...rest } = Astro.props;
 
-let formattedEndDate = '';
-if (endDate) {
-  formattedEndDate = endDate.toLowerCase() === 'present' ? 'Present' : formatDate(endDate);
+const start = format(date);
+const end = endDate ? format(endDate, true) : null;
+
+if (end && start.raw > end.raw) {
+  throw new Error(`\x1b[31mStart date ("${date}") cannot be after end date ("${endDate}")\x1b[0m`);
 }
 
-const displayRange = endDate ? `${formattedDate} – ${formattedEndDate}` : formattedDate;
-const ariaRange = endDate ? `${formattedDate} to ${formattedEndDate}` : formattedDate;
+const displayRange = end ? `${start.display} – ${end.display}` : start.display;
+const ariaRange = end ? `${start.aria} – ${end.aria}` : start.aria;
 ---
 
 <span class={className} {...rest} aria-label={ariaRange}>

@@ -1,3 +1,4 @@
+@config '../../../tailwind.config.mjs';
 @import 'tailwindcss';
 @import './themes.css';
 
@@ -32,21 +33,18 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   --color-error: var(--error);
   --color-special: var(--special);
 
+  --background-image-cursor-halo: radial-gradient(circle, var(--cursor-halo), transparent 70%);
+
   /* Clamp(### at 320px to ### at 1200px) */
-  --spacing-side-padding: clamp(24px, calc(0.429rem + 5.357vw), 48px);
-  --text-header: clamp(40px, calc(2.136rem + 1.818vw), 56px);
+  --spacing-side-padding: clamp(1.5rem, calc(0.429rem + 5.357vw), 3rem);
+  --text-header: clamp(2.5rem, 2.0909rem + 2.0455vw, 3.625rem);
 }
 
 @layer base {
   *,
   ::before,
   ::after {
-    @apply outline-primary/50 outline-offset-2;
-  }
-
-  ::selection {
-    background-color: var(--color-border);
-    color: var(--color-primary-hover);
+    @apply outline-offset-2 outline-primary/50;
   }
 
   button,

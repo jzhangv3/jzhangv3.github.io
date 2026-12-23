@@ -4,23 +4,59 @@ import ToggleTheme from '@components/common/ToggleTheme.astro';
 import { Icon } from 'astro-icon/components';
 import CardExperience from '@components/ui/CardExperience.astro';
 import Link from '@components/widgets/Link.astro';
+
+const experiences: {
+  company: string;
+  position: string;
+  otherPositions?: string[];
+  link: string;
+  otherLinks?: { name: string; href: string }[];
+  startDate: string;
+  endDate: string;
+  description: string;
+  tags?: string[];
+}[] = [
+  {
+    company: 'SSAI',
+    position: 'Research Practicum',
+    link: 'https://www.ssaihq.com/',
+    otherLinks: [{ name: 'SSAI', href: 'https://www.ssaihq.com/' }],
+    startDate: '2022-09',
+    endDate: 'present',
+    description:
+      'Developed a research practicum project comparing different interpolation methods to map air quality and pollen levels.',
+    tags: ['Python', 'Data Analysis', 'GIS'],
+  },
+  {
+    company: 'UMD',
+    position: 'Undergraduate Researcher',
+    otherPositions: ['Computer Science', 'Robotic'],
+    link: 'https://umd.edu/',
+    otherLinks: [{ name: 'UMD', href: 'https://umd.edu/' }],
+    startDate: '2021-02',
+    endDate: '2022-01',
+    description:
+      'Conducted research on the effects of different interpolation methods on air quality and pollen level mapping.',
+    tags: ['Research', 'Data Analysis', 'GIS'],
+  },
+];
 ---
 
 <Layout metadata={{ title: 'Jimmy Zhang', useTitleTemplate: false }}>
   <a
     href="#content"
-    class="bg-bg sr-only z-50 rounded-lg focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:p-2"
+    class="sr-only z-50 rounded-lg bg-bg focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:p-2"
   >
     Skip to content
   </a>
   <aside
-    class="px-side-padding flex w-full scrollbar-none flex-col gap-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-20"
+    class="flex w-full scrollbar-none flex-col gap-4 px-side-padding lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-20"
   >
-    <h1 class="text-header -mt-1 leading-tight font-bold tracking-tight">
+    <h1 class="text-header leading-none font-bold tracking-tight">
       <Link href="/" title="Jimmy Zhang" isInternal>Jimmy Zhang</Link>
     </h1>
     <subtitle class="text-lg font-medium">Frontend Engineer</subtitle>
-    <p class="text-text-muted max-w-72">I collecting various design patterns scattered throughout the web.</p>
+    <p class="max-w-72 text-text-muted">I collecting various design patterns scattered throughout the web.</p>
     <div class="flex gap-4 pt-3.5">
       <Link href="https://github.com/jzhangv3" title="GitHub">
         <Icon name="mingcute:github-line" class="h-6 w-6" />
@@ -31,10 +67,10 @@ import Link from '@components/widgets/Link.astro';
       <ToggleTheme />
     </div>
   </aside>
-  <main id="content" class="px-side-padding flex w-full flex-col gap-16 max-lg:mt-16 lg:overflow-y-auto lg:py-20">
-    <section class="text-text-muted flex flex-col gap-4">
+  <main id="content" class="flex w-full flex-col gap-16 px-side-padding max-lg:mt-16 lg:overflow-y-auto lg:py-20">
+    <section class="flex flex-col gap-4 text-text-muted">
       <h2
-        class="text-text -mx-side-padding px-side-padding sticky top-0 z-10 -mb-3 py-3 font-bold tracking-wider uppercase backdrop-blur-md lg:sr-only"
+        class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text uppercase backdrop-blur-md lg:sr-only"
       >
         About
       </h2>
@@ -44,68 +80,67 @@ import Link from '@components/widgets/Link.astro';
         solutions.
       </p>
       <p>
-        Currently, I'm a Computer Science and Robotic undergraduate student at the
-        <Link href="https://umd.edu/"> University of Maryland—College Park </Link>. In addition to my academic pursuits,
-        I actively contribute to open-source tools that I use often like <Link href="https://jupiterp.com">
-          Jupiterp
-        </Link>
-        , a UMD course planner.
+        Currently, I'm a Computer Science and Robotic undergraduate student at the <Link href="https://umd.edu/"
+          >University of Maryland, College Park</Link
+        >. In addition to my academic pursuits, I actively contribute to open-source tools that I use often like <Link
+          href="https://jupiterp.com"
+        >
+          Jupiterp</Link
+        >, a UMD course planner.
       </p>
       <p>
-        In the past, I had the opportunity to intern at
-        <Link href="https://www.ssaihq.com/"> Science Systems and Applications Inc (SSAI) </Link>, where I developed my
-        research practicum project comparing different interpolation methods to map air quality and pollen levels.
-        Additionally, I have participated in several hackathons to connect with peers and expand my repertoire of
-        skills.
+        In the past, I had the opportunity to intern at <Link href="https://www.ssaihq.com/"
+          >Science Systems and Applications Inc (SSAI)</Link
+        >, where I developed my research practicum project comparing different interpolation methods to map air quality
+        and pollen levels. Additionally, I have participated in several hackathons to connect with peers and expand my
+        repertoire of skills.
       </p>
       <p>
-        In my spare time, I enjoy playing badminton, and catching up on some
-        <Link href="" class="text-text-muted hover:text-primary-hover" label="Zenless Zone Zero"> ZZZ </Link>
+        In my spare time, I enjoy playing badminton, and catching up on some <Link
+          href="https://wiki.hoyolab.com/pc/zzz/home"
+          class="group pr-4 text-text-muted hover:font-black hover:text-primary-hover"
+          label="Zenless Zone Zero"
+          >Z<span class="hidden group-hover:inline">·</span>Z<span class="hidden group-hover:inline">·</span>Z<span
+            class="inline group-hover:hidden">.</span
+          ></Link
+        >
       </p>
     </section>
-    <section class="text-text-muted flex flex-col gap-4">
+    <section class="flex flex-col gap-4 text-text-muted">
       <h2
-        class="text-text -mx-side-padding px-side-padding sticky top-0 z-10 -mb-3 py-3 font-bold tracking-wider uppercase backdrop-blur-md lg:sr-only"
+        class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text uppercase backdrop-blur-md lg:sr-only"
       >
         Experience
       </h2>
-      <ol class="flex flex-col gap-4">
-        <li>
-          <CardExperience
-            company="SSAI"
-            position="Research Practicum"
-            link="https://www.ssaihq.com/"
-            otherLinks={[{ name: 'SSAI', href: 'https://www.ssaihq.com/' }]}
-            startDate="2022-09"
-            endDate="2023-02"
-            description="Developed a research practicum project comparing different interpolation methods to map air quality and pollen levels."
-            tags={['Python', 'Data Analysis', 'GIS']}
-          />
-        </li>
-        <li>
-          <CardExperience
-            company="UMD"
-            position="Undergraduate Researcher"
-            otherPositions={['Computer Science', 'Robotic']}
-            link="https://umd.edu/"
-            otherLinks={[{ name: 'UMD', href: 'https://umd.edu/' }]}
-            startDate="2021-02"
-            endDate="2022-01"
-            description="Conducted research on the effects of different interpolation methods on air quality and pollen level mapping."
-            tags={['Research', 'Data Analysis', 'GIS']}
-          />
-        </li>
+      <ol class="group/cards flex flex-col gap-4">
+        {
+          experiences.map((experience) => (
+            <li>
+              <CardExperience
+                company={experience.company}
+                position={experience.position}
+                otherPositions={experience.otherPositions}
+                link={experience.link}
+                otherLinks={experience.otherLinks}
+                startDate={experience.startDate}
+                endDate={experience.endDate}
+                description={experience.description}
+                tags={experience.tags}
+              />
+            </li>
+          ))
+        }
       </ol>
       <!-- TODO -->
     </section>
-    <section class="text-text-muted flex flex-col gap-4">
+    <section class="flex flex-col gap-4 text-text-muted">
       <h2
-        class="text-text -mx-side-padding px-side-padding sticky top-0 z-10 -mb-3 py-3 font-bold tracking-wider uppercase backdrop-blur-md lg:sr-only"
+        class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text uppercase backdrop-blur-md lg:sr-only"
       >
         Projects
       </h2>
       <!-- TODO -->
     </section>
-    <footer class="bg-border h-8"><!-- footer --></footer>
+    <footer class="h-8 bg-border"><!-- footer --></footer>
   </main>
 </Layout>

@@ -32,21 +32,25 @@ const {
 } = Astro.props as Props;
 ---
 
-<div class="bg-border relative -mx-4 grid gap-1 rounded-lg p-4 md:-mx-6 md:grid-cols-[10rem_1fr] md:px-6">
-  <header class="text-text-muted text-sm font-semibold uppercase">
-    <Date date={startDate} endDate={endDate} class="md:tracking-wide" />
+<div
+  class="text-muted relative -mx-4 grid gap-2 rounded-lg border-y border-y-transparent p-4 group-hover/cards:opacity-80 hover:opacity-100 md:-mx-6 md:grid-cols-[10rem_1fr] md:px-6 hocus-within:border-t-outline hocus-within:border-b-black/10 hocus-within:bg-border/70"
+>
+  <header class="text-sm font-semibold uppercase md:tracking-wide">
+    <Date date={startDate} endDate={endDate} />
   </header>
-  <div class="flex flex-col gap-1">
+  <div class="flex flex-col gap-2">
     <div>
       <h3 class="text-lg leading-tight font-semibold">
-        <LinkArrow href={link} header={position} content={company} insetBlock={true} />
+        <div>
+          <LinkArrow href={link} header={position} content={company} insetBlock={true} />
+        </div>
       </h3>
       {
         otherPositions.length > 0 && (
           // For each
-          <div aria-label="Other positions" class="text-text-muted/90 text-md font-semibold">
+          <div role="group" aria-label="Other positions" class="text-lg font-semibold">
             {otherPositions.map((otherPosition, index) => (
-              <span data-index={index} class="block items-center">
+              <span data-index={index} class="block items-center leading-tight" aria-hidden="true">
                 {otherPosition}
               </span>
             ))}
@@ -68,11 +72,13 @@ const {
     }
     {
       tags.length > 0 && (
-        <div class="mt-2 flex flex-wrap gap-2">
+        <ul class="mt-2 flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <span class="bg-primary/10 text-primary rounded-full px-3 py-1.5 text-xs font-medium">{tag}</span>
+            <li>
+              <div class="rounded-full bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">{tag}</div>
+            </li>
           ))}
-        </div>
+        </ul>
       )
     }
   </div>
