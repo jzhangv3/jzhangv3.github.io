@@ -4,12 +4,12 @@
   --text: var(--color-amber-800);
   --text-muted: var(--color-stone-700);
 
-  --bg: var(--color-stone-200);
-  --border: var(--color-stone-100);
-  --outline: var(--color-stone-50);
+  --bg: var(--color-stone-100);
+  --border: var(--color-stone-200);
+  --outline: var(--color-stone-300);
 
-  --primary: var(--color-amber-600);
-  --primary-hover: var(--color-amber-700);
+  --primary: var(--color-amber-700);
+  --primary-hover: var(--color-amber-600);
   --cursor-halo: rgba(from var(--color-yellow-200) r g b / 0.1);
 
   ::selection {

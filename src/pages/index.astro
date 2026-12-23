@@ -17,27 +17,25 @@ const experiences: {
   tags?: string[];
 }[] = [
   {
-    company: 'SSAI',
-    position: 'Research Practicum',
-    link: 'https://www.ssaihq.com/',
-    otherLinks: [{ name: 'SSAI', href: 'https://www.ssaihq.com/' }],
-    startDate: '2022-09',
-    endDate: 'present',
+    company: 'Jupiterp-UMD',
+    position: 'Software Engineer',
+    link: 'https://jupiterp.com',
+    otherLinks: [{ name: 'GitHub', href: 'https://github.com/Jupiterp-UMD/Jupiterp' }],
+    startDate: '2026-03',
+    endDate: 'Present',
     description:
-      'Developed a research practicum project comparing different interpolation methods to map air quality and pollen levels.',
-    tags: ['Python', 'Data Analysis', 'GIS'],
+      'Enhanced accessibility, mobile responsiveness, and keyboard navigation for an open-source UMD course planner with 6,000+ monthly users while modernizing the stack with Svelte 5, and automated linting.',
+    tags: ['Svelte', 'Tailwind CSS', 'UI/UX', 'WCAG 2.1 AA'],
   },
   {
-    company: 'UMD',
-    position: 'Undergraduate Researcher',
-    otherPositions: ['Computer Science', 'Robotic'],
-    link: 'https://umd.edu/',
-    otherLinks: [{ name: 'UMD', href: 'https://umd.edu/' }],
-    startDate: '2021-02',
-    endDate: '2022-01',
+    company: 'Science Systems and Applications, Inc',
+    position: 'Data Science Intern',
+    link: 'https://www.ssaihq.com/',
+    startDate: '2023-09',
+    endDate: '2024-05',
     description:
-      'Conducted research on the effects of different interpolation methods on air quality and pollen level mapping.',
-    tags: ['Research', 'Data Analysis', 'GIS'],
+      'Authored a research paper evaluating the accuracy of kriging versus IDW spatial interpolation methods for regional AQI modeling by analyzing EPA AirNow data during the 2023 Canadian wildfires.',
+    tags: ['Python', 'Data Science', 'GIS', 'Air Quality'],
   },
 ];
 ---
@@ -56,7 +54,7 @@ const experiences: {
       <Link href="/" title="Jimmy Zhang" isInternal>Jimmy Zhang</Link>
     </h1>
     <subtitle class="text-lg font-medium">Frontend Engineer</subtitle>
-    <p class="max-w-72 text-text-muted">I collecting various design patterns scattered throughout the web.</p>
+    <p class="max-w-64 text-text-muted">I collect various design patterns scattered throughout the web.</p>
     <div class="flex gap-4 pt-3.5">
       <Link href="https://github.com/jzhangv3" title="GitHub">
         <Icon name="mingcute:github-line" class="h-6 w-6" />
@@ -98,7 +96,7 @@ const experiences: {
       <p>
         In my spare time, I enjoy playing badminton, and catching up on some <Link
           href="https://wiki.hoyolab.com/pc/zzz/home"
-          class="group pr-4 text-text-muted hover:font-black hover:text-primary-hover"
+          class="group pr-4 font-normal text-text-muted hover:font-black hover:text-primary-hover"
           label="Zenless Zone Zero"
           >Z<span class="hidden group-hover:inline">·</span>Z<span class="hidden group-hover:inline">·</span>Z<span
             class="inline group-hover:hidden">.</span

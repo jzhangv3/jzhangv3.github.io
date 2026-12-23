@@ -50,10 +50,15 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   button,
   a {
     color: var(--color-primary);
+    font-weight: 600;
 
     &:hover {
       color: var(--color-primary-hover);
     }
+  }
+
+  :is(h1, h2, h3, strong, b) :is(button, a) {
+    font-weight: inherit;
   }
 
   /* Clickable interactive elements */
