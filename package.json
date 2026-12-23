@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.22.3"
+    "node": ">=22.24.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
-    "check:astro": "astro check",
+    "check:astro": "astro sync && tsc --noEmit --runExternalCode",
     "check:eslint": "eslint .",
     "check:prettier": "prettier --check .",
     "cspell": "cspell lint \"**/*.{js,ts,jsx,tsx,astro,md,mdx,json,css}\" --no-progress",
@@ -22,7 +22,7 @@
   },
   "lint-staged": {
     "src/**/*.{js,ts,jsx,tsx,astro}": [
-      "astro check",
+      "sh -c 'npm run check:astro' --",
       "eslint --fix",
       "prettier --write"
     ],
@@ -31,37 +31,42 @@
     ]
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/mdx": "^8.0.2",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.5",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
     "astro-icon": "^1.2.0",
-    "sharp": "^0.35.0",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3"
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.0",
     "@eslint/js": "^10.0.1",
-    "@iconify-json/mingcute": "^1.2.8",
-    "cspell": "^10.1.1",
-    "eslint": "^10.9.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-astro": "^3.1.0",
-    "eslint-plugin-prettier": "^5.5.6",
-    "globals": "^17.11.0",
+    "@iconify-json/mingcute": "^1.2.10",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "cspell": "^10.7.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "globals": "^17.15.1",
     "husky": "^9.1.7",
     "jiti": "^2.7.0",
-    "lint-staged": "^17.4.1",
-    "prettier": "^3.9.6",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-css-order": "^2.2.0",
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "typescript-eslint": "^8.68.0"
+    "typescript": "npm:@typescript/typescript6@^6.0.3",
+    "typescript-eslint": "^8.77.0"
   }
 }

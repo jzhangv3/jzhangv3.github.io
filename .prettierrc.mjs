@@ -1,4 +1,4 @@
-/** @type {import('prettier').Config} */
+/** @type {import('prettier').Config & import('prettier-plugin-tailwindcss').PluginOptions} */
 export default {
   printWidth: 120,
   semi: true,
@@ -10,11 +10,13 @@ export default {
   bracketSpacing: true,
   arrowParens: 'always',
 
+  tailwindStylesheet: './src/assets/styles/global.css',
+
   plugins: [
     'prettier-plugin-astro',
     'prettier-plugin-organize-imports',
-    'prettier-plugin-tailwindcss',
     'prettier-plugin-css-order',
+    'prettier-plugin-tailwindcss',
   ],
 
   overrides: [{ files: '*.astro', options: { parser: 'astro' }, printWidth: 1200 }],

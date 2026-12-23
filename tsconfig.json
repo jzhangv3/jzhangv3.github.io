@@ -2,10 +2,19 @@
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", ".output", "node_modules", "public", "pagefind"],
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ],
   "compilerOptions": {
-    "strictNullChecks": true,
+    "plugins": [
+      {
+        "name": "@astrojs/ts-plugin"
+      }
+    ],
     "paths": {
-      /** Path aliases for cleaner imports */
       "@src/*": ["./src/*"],
       "@public/*": ["./public/*"],
       "@assets/*": ["./src/assets/*"],
@@ -13,8 +22,6 @@
       "@layouts/*": ["./src/layouts/*"],
       "@pages/*": ["./src/pages/*"],
       "@utils/*": ["./src/utils/*"],
-
-      /** Aliases for configuration and types */
       "@config": ["./src/config.ts"],
       "@types": ["./src/types.d.ts"],
       "@content": ["./src/content.config.ts"]

@@ -3,13 +3,11 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { SITE } from '@config';
-import { defineConfig, fontProviders } from 'astro/config';
-import path from 'path';
-
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
+import { defineConfig, fontProviders } from 'astro/config';
 
-// https://astro.build/config
+// https://astro.build
 export default defineConfig({
   site: SITE.site,
   base: SITE.base,
@@ -37,21 +35,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     resolve: {
-      alias: {
-        // Path aliases for cleaner imports
-        '@src': path.resolve('./src'),
-        '@public': path.resolve('./public'),
-        '@assets': path.resolve('./src/assets'),
-        '@components': path.resolve('./src/components'),
-        '@layouts': path.resolve('./src/layouts'),
-        '@pages': path.resolve('./src/pages'),
-        '@utils': path.resolve('./src/utils'),
-
-        // Aliases for configuration and types
-        '@config': path.resolve('./src/config.ts'),
-        '@types': path.resolve('./src/types.d.ts'),
-        '@content': path.resolve('./src/content.config.ts'),
-      },
+      tsconfigPaths: true,
     },
   },
 });
