@@ -7,7 +7,6 @@
     "node": ">=22.24.0"
   },
   "scripts": {
-    "preinstall": "pnpm dlx only-allow pnpm",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -20,7 +19,7 @@
     "fix": "pnpm fix:eslint && pnpm fix:prettier",
     "fix:eslint": "eslint --fix .",
     "fix:prettier": "prettier -w .",
-    "audit:fix": "pnpm audit --fix=update",
+    "audit:fix": "pnpm audit --fix=override",
     "prepare": "husky"
   },
   "dependencies": {
@@ -45,7 +44,6 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "globals": "^17.15.1",
     "husky": "^9.1.7",
-    "jiti": "^2.7.0",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^0.14.1",

@@ -1,3 +1,14 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+allowBuilds:
+  sharp: true
+
+peersSuffixMaxLength: 100
+excludeLinksFromLockfile: true
+projectScopedOptionalPeers: true
+
 overrides:
-  css-what@>=2.0.0 <8.1.0: ^8.1.0
-  domutils@>=1.0.0 <=4.0.2: ^4.1.0
+  'css-what@>=2.0.0 <8.1.0': '^8.1.0'
+  'domutils@>=1.0.0 <=4.0.2': '^4.1.0'
