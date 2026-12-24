@@ -2,33 +2,26 @@
   "name": "jzhangv3.github.io",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.24.0"
   },
   "scripts": {
+    "preinstall": "pnpm dlx only-allow pnpm",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
+    "check": "pnpm check:astro && pnpm check:eslint && pnpm check:prettier",
     "check:astro": "astro sync && tsc --noEmit --runExternalCode",
     "check:eslint": "eslint .",
     "check:prettier": "prettier --check .",
     "cspell": "cspell lint \"**/*.{js,ts,jsx,tsx,astro,md,mdx,json,css}\" --no-progress",
-    "fix": "npm run fix:eslint && npm run fix:prettier",
+    "fix": "pnpm fix:eslint && pnpm fix:prettier",
     "fix:eslint": "eslint --fix .",
     "fix:prettier": "prettier -w .",
+    "audit:fix": "pnpm audit --fix=update",
     "prepare": "husky"
-  },
-  "lint-staged": {
-    "src/**/*.{js,ts,jsx,tsx,astro}": [
-      "sh -c 'npm run check:astro' --",
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,md,css}": [
-      "prettier --write"
-    ]
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
@@ -40,15 +33,8 @@
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
-  "overrides": {
-    "css-what": "^8.1.0",
-    "domutils": "^4.1.0"
-  },
-  "allowScripts": {
-    "esbuild": true
-  },
   "devDependencies": {
-    "@astrojs/ts-content-mapper": "^0.2.0",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@eslint/js": "^10.0.1",
     "@iconify-json/mingcute": "^1.2.10",
     "@typescript/native": "npm:typescript@^7.1.2",
@@ -66,7 +52,7 @@
     "prettier-plugin-css-order": "^2.2.0",
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "typescript": "npm:@typescript/typescript6@^6.0.3",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
   }
 }

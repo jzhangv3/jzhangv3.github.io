@@ -33,7 +33,7 @@ const {
 ---
 
 <div
-  class="text-muted relative -mx-4 grid gap-2 rounded-lg border-y border-y-transparent p-4 group-hover/cards:opacity-80 hover:opacity-100 md:-mx-6 md:grid-cols-[10rem_1fr] md:px-6 hocus-within:border-t-outline hocus-within:border-b-black/10 hocus-within:bg-border/70"
+  class="text-muted relative -mx-4 grid gap-2 rounded-lg border-y border-y-transparent p-4 group-hover/cards:opacity-80 hover:opacity-100 md:-mx-6 md:grid-cols-[10rem_1fr] md:px-6 hocus-within:border-t-white/10 hocus-within:border-b-black/10 hocus-within:bg-border/70"
 >
   <header class="text-sm font-semibold uppercase md:tracking-wide">
     <Date date={startDate} endDate={endDate} />
@@ -75,7 +75,7 @@ const {
         <ul class="mt-2 flex flex-wrap gap-2">
           {tags.map((tag) => (
             <li>
-              <div class="rounded-full bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">{tag}</div>
+              <div class="rounded-full bg-primary-hover/6 px-3 py-1.5 text-xs font-medium text-primary">{tag}</div>
             </li>
           ))}
         </ul>

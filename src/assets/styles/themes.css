@@ -4,9 +4,9 @@
   --text: var(--color-amber-800);
   --text-muted: var(--color-stone-700);
 
-  --bg: var(--color-stone-100);
-  --border: var(--color-stone-200);
-  --outline: var(--color-stone-300);
+  --bg: var(--color-stone-50);
+  --border: var(--color-yellow-50);
+  --outline: var(--color-yellow-100);
 
   --primary: var(--color-amber-700);
   --primary-hover: var(--color-amber-600);
