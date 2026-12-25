@@ -50,7 +50,6 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   button,
   a {
     color: var(--color-primary);
-    font-weight: 600;
 
     &:hover {
       color: var(--color-primary-hover);
@@ -87,5 +86,49 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   textarea:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+}
+
+/***************************************************************
+Global Animations ==============================================
+***************************************************************/
+@theme {
+  --animate-jitter: jitter 1.9s steps(1) infinite;
+
+  @keyframes jitter {
+    0%,
+    7%,
+    15%,
+    55%,
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+    8% {
+      transform: skewX(-14deg) translateX(-4px);
+    }
+    10% {
+      transform: skewX(10deg) translateX(3px);
+    }
+    12% {
+      transform: translateY(-3px);
+      opacity: 0.6;
+    }
+    46% {
+      transform: skewX(8deg);
+    }
+    48% {
+      transform: skewX(-6deg) translateY(2px);
+      opacity: 0.75;
+    }
+    50% {
+      transform: translateX(2px);
+    }
+  }
+}
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-jitter {
+    animation: none;
   }
 }

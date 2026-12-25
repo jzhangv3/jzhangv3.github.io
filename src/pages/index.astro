@@ -3,6 +3,7 @@ import Layout from '@layouts/Layout.astro';
 import ToggleTheme from '@components/common/ToggleTheme.astro';
 import { Icon } from 'astro-icon/components';
 import CardExperience from '@components/ui/CardExperience.astro';
+import ZZZ from '@components/ui/ZZZ.astro';
 import Link from '@components/widgets/Link.astro';
 
 const experiences: {
@@ -73,35 +74,30 @@ const experiences: {
         About
       </h2>
       <p>
-        Hello, I'm Jimmy Zhang and I like to clean designs, whether it be user interfaces or code architecture. I enjoy
-        exploring different design patterns and principles, and applying them to create intuitive and efficient
-        solutions.
+        Hello, I'm Jimmy Zhang and I like to clean designs, whether it be user interfaces or underlying code
+        architecture. I spend my time exploring design patterns and engineering principles to build solutions that are
+        intuitive, maintainable, and built to last.
       </p>
       <p>
-        Currently, I'm a Computer Science and Robotic undergraduate student at the <Link href="https://umd.edu/"
-          >University of Maryland, College Park</Link
+        Currently, I'm a Computer Science and Robotic undergraduate student at the <Link
+          href="https://umd.edu/"
+          class="font-semibold">University of Maryland, College Park</Link
         >. In addition to my academic pursuits, I actively contribute to open-source tools that I use often like <Link
           href="https://jupiterp.com"
+          class="font-semibold"
         >
           Jupiterp</Link
         >, a UMD course planner.
       </p>
       <p>
-        In the past, I had the opportunity to intern at <Link href="https://www.ssaihq.com/"
+        In the past, I had the opportunity to intern at <Link href="https://www.ssaihq.com/" class="font-semibold"
           >Science Systems and Applications Inc (SSAI)</Link
         >, where I developed my research practicum project comparing different interpolation methods to map air quality
-        and pollen levels. Additionally, I have participated in several hackathons to connect with peers and expand my
-        repertoire of skills.
+        and pollen levels. Furthermore, I have competed in several hackathons to collaborate with peers and broaden my
+        technical skill set.
       </p>
       <p>
-        In my spare time, I enjoy playing badminton, and catching up on some <Link
-          href="https://wiki.hoyolab.com/pc/zzz/home"
-          class="group pr-4 font-normal text-text-muted hover:font-black hover:text-primary-hover"
-          label="Zenless Zone Zero"
-          >Z<span class="hidden group-hover:inline">·</span>Z<span class="hidden group-hover:inline">·</span>Z<span
-            class="inline group-hover:hidden">.</span
-          ></Link
-        >
+        In my spare time, I enjoy playing badminton, and catching up on some <ZZZ />.
       </p>
     </section>
     <section class="flex flex-col gap-4 text-text-muted">
@@ -129,7 +125,6 @@ const experiences: {
           ))
         }
       </ol>
-      <!-- TODO -->
     </section>
     <section class="flex flex-col gap-4 text-text-muted">
       <h2

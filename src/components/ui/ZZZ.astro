@@ -1,0 +1,64 @@
+---
+import { getImage } from 'astro:assets';
+import bangbooRaw from '@assets/images/bangboo.gif';
+
+const bangboo = await getImage({
+  src: bangbooRaw,
+  format: 'webp',
+  width: 96,
+  quality: 80,
+});
+---
+
+<span
+  data-bangboo-hover
+  class="group relative -m-8 inline-block p-8 hover:text-text-muted lg:text-primary"
+  aria-label="ZZZ (Zenless Zone Zero)"
+>
+  <span class="inline-block font-bold tracking-wide group-hover:animate-jitter">ZZZ</span>
+  <img
+    data-bangboo-cursor
+    src={bangboo.src}
+    width={bangboo.attributes.width}
+    height={bangboo.attributes.height}
+    alt=""
+    aria-hidden="true"
+    decoding="async"
+    class="pointer-events-none invisible fixed top-0 -left-6 z-50 h-auto w-12 opacity-0 transition-[opacity,visibility] select-none dark:invert"
+  />
+</span>
+
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-bangboo-hover]').forEach((target) => {
+      const cursor = target.querySelector<HTMLImageElement>('[data-bangboo-cursor]');
+      if (!cursor) return;
+
+      // Updated script snippet
+      target.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+          cursor.style.visibility = 'visible';
+          cursor.style.opacity = '1';
+        }
+      });
+
+      target.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      });
+
+      target.addEventListener('pointerleave', () => {
+        cursor.style.opacity = '0';
+        cursor.style.visibility = 'hidden';
+      });
+    });
+  }
+</script>
+
+<style>
+  @media (hover: hover) and (pointer: fine) {
+    [data-bangboo-hover] {
+      cursor: none;
+    }
+  }
+</style>

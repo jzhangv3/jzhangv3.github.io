@@ -2,6 +2,7 @@
 import LinkArrow from '@components/ui/LinkArrow.astro';
 import Link from '@components/widgets/Link.astro';
 import Date from '@components/widgets/Date.astro';
+import { Icon } from 'astro-icon/components';
 
 interface Props {
   company: string;
@@ -63,7 +64,8 @@ const {
       otherLinks.length > 0 && (
         <div class="flex flex-wrap gap-2">
           {otherLinks.map((otherLink) => (
-            <Link href={otherLink.href} title={otherLink.name} class="z-1">
+            <Link href={otherLink.href} title={otherLink.name} class="z-1 flex items-center gap-0.5 font-semibold">
+              <Icon name="mingcute:link-line" />
               {otherLink.name}
             </Link>
           ))}
