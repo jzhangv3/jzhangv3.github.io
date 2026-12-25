@@ -1,12 +1,12 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { getCanonical } from '@utils/permalinks';
+import { getCanonical } from '~/utils/permalinks';
 
 interface Props extends HTMLAttributes<'a'> {
   href: string;
   isInternal?: boolean;
-  title?: string | null;
-  label?: string | null;
+  title?: string | null | undefined;
+  label?: string | null | undefined;
   basic?: boolean;
 }
 

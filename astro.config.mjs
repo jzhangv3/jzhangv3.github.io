@@ -2,10 +2,10 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { SITE } from '@config';
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import { defineConfig, fontProviders } from 'astro/config';
+import { SITE } from './src/config.ts';
 
 // https://astro.build
 export default defineConfig({

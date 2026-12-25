@@ -7,7 +7,7 @@ export const SITE: SiteType = {
   trailingSlash: 'ignore',
   googleSiteVerificationId: 'fGNZs8TlhmprZRNsvKVOp4ZPHQCcQ3EQvGt4VP7H1eY',
   googleAnalytics: null,
-  date: new Date().toISOString().split('T')[0],
+  date: new Date().toISOString().slice(0, 10),
 };
 
 export const METADATA: MetadataType = {

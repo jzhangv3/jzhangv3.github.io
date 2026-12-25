@@ -1,4 +1,4 @@
-import { SITE } from '@config';
+import { SITE } from '~config';
 
 const BASE_PATHNAME = SITE.base || '/';
 

@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
+  "include": [".astro/types.d.ts", "src/**/*"],
   "exclude": ["dist", ".output", "node_modules", "public", "pagefind"],
   "contentMappers": [
     {
@@ -9,22 +9,30 @@
     }
   ],
   "compilerOptions": {
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "maxNodeModuleJsDepth": 0,
+
+    // Speed & caching optimizations
+    "incremental": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo",
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+
+    // Plugin for Astro's TypeScript support
     "plugins": [
       {
         "name": "@astrojs/ts-plugin"
       }
     ],
+
+    // Path aliases for cleaner imports
     "paths": {
-      "@src/*": ["./src/*"],
-      "@public/*": ["./public/*"],
-      "@assets/*": ["./src/assets/*"],
-      "@components/*": ["./src/components/*"],
-      "@layouts/*": ["./src/layouts/*"],
-      "@pages/*": ["./src/pages/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@config": ["./src/config.ts"],
-      "@types": ["./src/types.d.ts"],
-      "@content": ["./src/content.config.ts"]
+      "~/*": ["./src/*"],
+      "~config": ["./src/config.ts"],
+      "~content": ["./src/content.config.ts"],
+      "~types": ["./src/types.d.ts"]
     }
   }
 }

@@ -1,10 +1,11 @@
 ---
-import Layout from '@layouts/Layout.astro';
-import ToggleTheme from '@components/common/ToggleTheme.astro';
+import Layout from '~/layouts/Layout.astro';
+import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import { Icon } from 'astro-icon/components';
-import CardExperience from '@components/ui/CardExperience.astro';
-import ZZZ from '@components/ui/ZZZ.astro';
-import Link from '@components/widgets/Link.astro';
+import CardExperience from '~/components/ui/CardExperience.astro';
+import ZZZ from '~/components/ui/ZZZ.astro';
+import Link from '~/components/widgets/Link.astro';
+import LinkArrow from '~/components/ui/LinkArrow.astro';
 
 const experiences: {
   company: string;
@@ -54,7 +55,7 @@ const experiences: {
     <h1 class="text-header leading-none font-bold tracking-tight">
       <Link href="/" title="Jimmy Zhang" isInternal>Jimmy Zhang</Link>
     </h1>
-    <subtitle class="text-lg font-medium">Frontend Engineer</subtitle>
+    <subtitle class="text-lg font-medium lg:text-xl">Frontend Engineer</subtitle>
     <p class="max-w-64 text-text-muted">I collect various design patterns scattered throughout the web.</p>
     <div class="flex gap-4 pt-3.5">
       <Link href="https://github.com/jzhangv3" title="GitHub">
@@ -113,18 +114,20 @@ const experiences: {
               <CardExperience
                 company={experience.company}
                 position={experience.position}
-                otherPositions={experience.otherPositions}
+                {...(experience.otherPositions !== undefined ? { otherPositions: experience.otherPositions } : {})}
                 link={experience.link}
-                otherLinks={experience.otherLinks}
+                {...(experience.otherLinks !== undefined ? { otherLinks: experience.otherLinks } : {})}
                 startDate={experience.startDate}
                 endDate={experience.endDate}
                 description={experience.description}
-                tags={experience.tags}
+                {...(experience.tags !== undefined ? { tags: experience.tags } : {})}
               />
             </li>
           ))
         }
       </ol>
+      <!-- See resume: "/resume" -->
+      <LinkArrow href="/resume" header="View my resume" />
     </section>
     <section class="flex flex-col gap-4 text-text-muted">
       <h2

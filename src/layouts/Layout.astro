@@ -1,19 +1,19 @@
 ---
-import '@assets/styles/global.css';
+import '~/assets/styles/global.css';
 
 import { Font } from 'astro:assets';
-import { getAsset } from '@utils/permalinks';
+import { getAsset } from '~/utils/permalinks';
 
-import Favicons from '@components/common/Favicons.astro';
-import ApplyTheme from '@components/common/ApplyTheme.astro';
-import Metadata from '@components/common/Metadata.astro';
-import SiteVerification from '@components/common/SiteVerification.astro';
-import Analytics from '@components/common/Analytics.astro';
-import Intersect from '@components/common/Intersect.astro';
+import Favicons from '~/components/common/Favicons.astro';
+import ApplyTheme from '~/components/common/ApplyTheme.astro';
+import Metadata from '~/components/common/Metadata.astro';
+import SiteVerification from '~/components/common/SiteVerification.astro';
+import Analytics from '~/components/common/Analytics.astro';
+import Intersect from '~/components/common/Intersect.astro';
 
-import type { MetadataType } from '@types';
+import type { MetadataType } from '~/types';
 
-import CursorHalo from '@components/widgets/CursorHalo.astro';
+import CursorHalo from '~/components/widgets/CursorHalo.astro';
 
 export interface Props {
   metadata?: Partial<MetadataType>;
