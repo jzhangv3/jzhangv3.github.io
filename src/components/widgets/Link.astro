@@ -1,31 +1,32 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { getCanonical } from '~/utils/permalinks';
+import { getPermalink } from '~/utils/permalinks';
 
 interface Props extends HTMLAttributes<'a'> {
   href: string;
   isInternal?: boolean;
-  title?: string | null | undefined;
-  label?: string | null | undefined;
+  title?: string | null;
+  label?: string | null;
   basic?: boolean;
 }
 
 const {
   href,
   class: className,
-  isInternal = !href.startsWith('http'),
+  isInternal = !/^(https?:\/\/|mailto:|tel:)/.test(href),
   title = '',
   label = '',
   basic = false,
   ...rest
 } = Astro.props;
 
-const resolvedHref = isInternal ? getCanonical(href) : href;
+const resolvedHref = getPermalink(href);
 
 let resolvedLabel = isInternal ? label : label || title || '';
 if (!isInternal && !basic) {
   if (!resolvedLabel) {
-    resolvedLabel = `${(await Astro.slots.render('default')).replace(/<[^>]*>/g, '').trim()} (opens in a new tab)`;
+    const slotText = (await Astro.slots.render('default')).replace(/<[^>]*>/g, '').trim();
+    resolvedLabel = `${slotText} (opens in a new tab)`;
   } else {
     resolvedLabel = `${resolvedLabel} (opens in a new tab)`;
   }
@@ -37,8 +38,8 @@ if (!isInternal && !basic) {
   href={resolvedHref}
   rel={!isInternal ? 'noopener noreferrer' : undefined}
   target={!isInternal ? '_blank' : undefined}
-  {...title ? { title: title } : {}}
-  {...resolvedLabel ? { 'aria-label': resolvedLabel } : {}}
+  title={title || undefined}
+  aria-label={resolvedLabel || undefined}
   {...rest}
 >
   <slot />

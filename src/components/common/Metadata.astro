@@ -47,7 +47,7 @@ const image: { url: string } | null = openGraph.images?.[0] || DEFAULT_METADATA.
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={canonical} />
 <meta property="twitter:title" content={formattedTitle} />
 <meta property="twitter:description" content={description} />
 {image && <meta property="twitter:image" content={new URL(image.url, Astro.url)} />}
