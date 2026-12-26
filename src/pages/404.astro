@@ -1,0 +1,40 @@
+---
+import Layout from '~/layouts/DotMatrixLayout.astro';
+import LinkArrow from '~/components/ui/LinkArrow.astro';
+import { getHomePermalink } from '~/utils/permalinks';
+
+const title = `Error 404`;
+---
+
+<Layout metadata={{ title: title }}>
+  <main
+    id="content"
+    class="my-auto flex flex-col items-center justify-center gap-8 px-side-padding pb-8 text-center transition-opacity"
+  >
+    <h1
+      class="inline-block animate-jitter text-[calc(var(--text-header)*4)] leading-none font-black text-text-muted select-none dark:text-text"
+    >
+      404
+    </h1>
+
+    <p class="rounded-full bg-bg text-text-muted">
+      Oops! Page not found. <span class="inline-block">It might have moved.</span>
+    </p>
+    <LinkArrow
+      id="go-home-link"
+      href={getHomePermalink()}
+      header="Go back home"
+      class="pointer-events-auto -mx-16 -my-8 px-16 py-8 font-medium"
+    />
+  </main>
+</Layout>
+
+<script>
+  const btn = document.getElementById('go-home-link');
+
+  if (btn) {
+    ['click', 'mousedown', 'pointerdown'].forEach((eventType) => {
+      btn.addEventListener(eventType, (e) => e.stopPropagation());
+    });
+  }
+</script>

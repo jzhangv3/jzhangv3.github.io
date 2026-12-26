@@ -19,7 +19,7 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Inter',
       cssVariable: '--font-inter',
-      fallbacks: ['ui-sans-serif', 'system-ui'],
+      fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
       options: {
         variants: [
           {

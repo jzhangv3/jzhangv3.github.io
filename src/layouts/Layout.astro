@@ -3,6 +3,7 @@ import '~/assets/styles/global.css';
 
 import { Font } from 'astro:assets';
 import { getPublic } from '~/utils/permalinks';
+import { twMerge } from 'tailwind-merge';
 
 import Favicons from '~/components/common/Favicons.astro';
 import ApplyTheme from '~/components/common/ApplyTheme.astro';
@@ -17,9 +18,10 @@ import CursorHalo from '~/components/widgets/CursorHalo.astro';
 
 export interface Props {
   metadata?: Partial<MetadataType>;
+  class?: string;
 }
 
-const { metadata = {} } = Astro.props;
+const { metadata = {}, class: className = '' } = Astro.props;
 ---
 
 <!doctype html>
@@ -41,14 +43,20 @@ const { metadata = {} } = Astro.props;
     <Analytics />
   </head>
 
-  <body class="flex flex-col bg-bg leading-relaxed tracking-tight text-text antialiased">
-    <CursorHalo />
-    <div
-      class="relative mx-auto min-h-screen w-full max-w-312 py-12 font-sans md:py-16 lg:grid lg:grid-cols-[30rem_1fr] lg:py-0"
+  <body
+    class={twMerge(
+      'flex flex-col bg-bg leading-relaxed tracking-tight text-text antialiased relative mx-auto min-h-svh w-full',
+      className
+    )}
+  >
+    <a
+      href="#content"
+      class="sr-only z-50 rounded-lg bg-bg focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:p-2"
     >
-      <slot />
-    </div>
-
+      Skip to content
+    </a>
+    <CursorHalo />
+    <slot />
     <Intersect />
   </body>
 </html>

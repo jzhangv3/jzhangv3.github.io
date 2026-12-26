@@ -1,4 +1,6 @@
 ---
+import { twMerge } from 'tailwind-merge';
+
 interface Props {
   label?: string;
   class?: string;
@@ -9,17 +11,19 @@ interface Props {
 const mask_class =
   'group-dark:-translate-x-[5px] group-dark:translate-y-[5px] origin-center transition-transform ease-in-out';
 
-const {
-  label = 'Toggle Theme',
-  class: className = '',
-  iconClass = 'h-6 w-6 p-0.5 fill-current text-current',
-} = Astro.props;
+const { label = 'Toggle Theme', class: className = '', iconClass = '' } = Astro.props;
 ---
 
 <theme-toggle style="display: contents">
-  <button class={'group cursor-pointer select-none items-center ' + className} title={label} data-theme-toggle>
+  <button class={twMerge('group cursor-pointer select-none items-center', className)} title={label} data-theme-toggle>
     <!-- Single Combined Smooth Animated SVG -->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class={iconClass} height="24" width="24">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      class={twMerge('h-6 w-6 p-0.5 fill-current text-current', iconClass)}
+      height="24"
+      width="24"
+    >
       <defs>
         <!-- The Mask creates the crescent moon shape by subtracting a circle -->
         <mask id="theme-toggle-mask">
@@ -58,17 +62,27 @@ const {
 
 <script>
   class ThemeToggle extends HTMLElement {
-    constructor() {
-      super();
-      const button = this.querySelector('button');
+    private button: HTMLButtonElement | null = null;
 
-      button?.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      });
+    private onClick = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      document.dispatchEvent(new Event('aw:theme-change'));
+    };
+
+    connectedCallback() {
+      this.button = this.querySelector('button');
+      this.button?.addEventListener('click', this.onClick);
+    }
+
+    disconnectedCallback() {
+      this.button?.removeEventListener('click', this.onClick);
+      this.button = null;
     }
   }
 
   // Register as a Custom Element to scope queries safely
-  customElements.define('theme-toggle', ThemeToggle);
+  if (!customElements.get('theme-toggle')) {
+    customElements.define('theme-toggle', ThemeToggle);
+  }
 </script>

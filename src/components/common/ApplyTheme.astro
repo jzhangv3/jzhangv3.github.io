@@ -14,5 +14,10 @@
     return 'light';
   }
 
-  applyTheme(resolveTheme());
+  function syncTheme() {
+    applyTheme(resolveTheme());
+  }
+
+  syncTheme();
+  document.addEventListener('astro:after-swap', syncTheme);
 </script>

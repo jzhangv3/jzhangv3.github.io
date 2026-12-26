@@ -5,48 +5,92 @@
 >
 </div>
 
-<script lang="ts">
-  const cursorHalo = document.getElementById('cursor-halo');
-  let rafId = null;
+<!-- Synchronous inline script runs immediately before first paint -->
+<script is:inline>
+  (function () {
+    const cursorHalo = document.getElementById('cursor-halo');
+    const savedPosition = sessionStorage.getItem('cursor-halo-position');
+    if (!cursorHalo || !savedPosition) return;
 
-  function updateHalo(clientX, clientY) {
-    if (!cursorHalo) return;
+    const [x, y] = savedPosition.split(',').map(Number);
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      const targetX = window.innerWidth < 425 ? 0 : x;
+      const targetY = window.innerWidth < 425 ? 0 : y;
 
+      // Disable transition so it snaps instantly without gliding from (0,0)
+      cursorHalo.style.transition = 'none';
+      cursorHalo.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
+
+      // Force browser reflow so the position locks in before re-enabling transitions
+      void cursorHalo.offsetWidth;
+      cursorHalo.style.transition = '';
+    }
+  })();
+</script>
+
+<script>
+  const storageKey = 'cursor-halo-position';
+  let rafId: number | null = null;
+
+  function applyPosition(cursorHalo: HTMLElement, clientX: number, clientY: number, instant = false) {
+    const targetX = window.innerWidth < 425 ? 0 : clientX;
+    const targetY = window.innerWidth < 425 ? 0 : clientY;
+
+    if (instant) {
+      cursorHalo.style.transition = 'none';
+    }
+
+    cursorHalo.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
+
+    if (instant) {
+      void cursorHalo.offsetWidth;
+      cursorHalo.style.transition = '';
+    }
+  }
+
+  function updateHalo(clientX: number, clientY: number) {
     if (rafId !== null) {
       cancelAnimationFrame(rafId);
     }
 
     rafId = requestAnimationFrame(() => {
+      const cursorHalo = document.getElementById('cursor-halo');
       if (!cursorHalo) return;
 
-      // Permanently lock at (0,0) if the screen width is less than 425px
-      if (window.innerWidth < 425) {
-        cursorHalo.style.transform = `translate3d(0px, 0px, 0) translate(-50%, -50%)`;
-      } else {
-        cursorHalo.style.transform = `translate3d(${clientX}px, ${clientY}px, 0) translate(-50%, -50%)`;
-      }
+      sessionStorage.setItem(storageKey, `${clientX},${clientY}`);
+      applyPosition(cursorHalo, clientX, clientY, false);
     });
   }
 
-  if (cursorHalo) {
-    // 1. Handle traditional mouse movement
-    document.addEventListener(
-      'mousemove',
-      (e) => {
-        updateHalo(e.clientX, e.clientY);
-      },
-      { passive: true }
-    );
+  function restoreHaloPosition() {
+    const cursorHalo = document.getElementById('cursor-halo');
+    const savedPosition = sessionStorage.getItem(storageKey);
+    if (!cursorHalo || !savedPosition) return;
 
-    // 2. Handle finger drags on tablets like iPads
-    document.addEventListener(
-      'touchmove',
-      (e) => {
-        if (e.touches.length > 0) {
-          updateHalo(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      },
-      { passive: true }
-    );
+    const [x, y] = savedPosition.split(',').map(Number);
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      applyPosition(cursorHalo, x, y, true);
+    }
   }
+
+  // Handle Astro View Transitions
+  document.addEventListener('astro:after-swap', restoreHaloPosition);
+
+  document.addEventListener(
+    'mousemove',
+    (e) => {
+      updateHalo(e.clientX, e.clientY);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length > 0) {
+        updateHalo(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    },
+    { passive: true }
+  );
 </script>

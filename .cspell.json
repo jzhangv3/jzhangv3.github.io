@@ -1,9 +1,17 @@
 {
-  "$schema": "https://githubusercontent.com",
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
   "version": "0.2",
   "language": "en",
   "import": ["@cspell/dict-npm/cspell-ext.json"],
   "useGitignore": true,
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./project-words.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": ["project-words"],
   "ignorePaths": [
     ".astro/**",
     "dist/**",
@@ -11,7 +19,9 @@
     "node_modules/**",
     "public/**",
     "pagefind/**",
-    "pnpm-lock.yaml"
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "/project-words.txt"
   ],
   "overrides": [
     {
@@ -21,22 +31,5 @@
         "\"(dependencies|devDependencies|peerDependencies|optionalDependencies|overrides)\":\\s*\\{[\\s\\S]*?\\}"
       ]
     }
-  ],
-  "words": [
-    // Code and Frameworks
-    "gtag",
-    "hackathons",
-    "iconify",
-    "mingcute",
-
-    // Project Exceptions
-    "bangboo",
-    "Jupiterp",
-    "jzhangv3",
-    "kriging",
-    "SSAI",
-    "WCAG",
-    "Zenless",
-    "Zhang"
   ]
 }

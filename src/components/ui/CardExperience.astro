@@ -36,12 +36,12 @@ const {
 <div
   class="text-muted relative -mx-4 grid gap-2 rounded-lg border-y border-y-transparent p-4 group-hover/cards:opacity-80 hover:opacity-100 md:-mx-6 md:grid-cols-[10rem_1fr] md:px-6 hocus-within:border-t-white/10 hocus-within:border-b-black/10 hocus-within:bg-border/70"
 >
-  <header class="text-sm font-semibold uppercase md:tracking-wide">
+  <header class="text-sm font-medium uppercase">
     <Date date={startDate} endDate={endDate} />
   </header>
   <div class="flex flex-col gap-2">
     <div>
-      <h3 class="text-lg leading-tight font-semibold">
+      <h3 class="text-lg leading-tight font-medium">
         <div>
           <LinkArrow href={link} header={position} content={company} insetBlock={true} />
         </div>
@@ -49,7 +49,7 @@ const {
       {
         otherPositions.length > 0 && (
           // For each
-          <div role="group" aria-label="Other positions" class="text-lg font-semibold">
+          <div role="group" aria-label="Other positions" class="text-lg font-medium">
             {otherPositions.map((otherPosition, index) => (
               <span data-index={index} class="block items-center leading-tight" aria-hidden="true">
                 {otherPosition}
@@ -64,8 +64,8 @@ const {
       otherLinks.length > 0 && (
         <div class="flex flex-wrap gap-2">
           {otherLinks.map((otherLink) => (
-            <Link href={otherLink.href} title={otherLink.name} class="z-1 flex items-center gap-0.5 font-semibold">
-              <Icon name="mingcute:link-line" />
+            <Link href={otherLink.href} title={otherLink.name} class="z-1 flex items-center gap-0.5 font-medium">
+              <Icon name="mingcute:link-fill" />
               {otherLink.name}
             </Link>
           ))}

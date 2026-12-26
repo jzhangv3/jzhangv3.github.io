@@ -1,6 +1,8 @@
 ---
 import Link from '~/components/widgets/Link.astro';
+import { Icon } from 'astro-icon/components';
 import type { HTMLAttributes } from 'astro/types';
+import { twMerge } from 'tailwind-merge';
 
 interface Props extends HTMLAttributes<'a'> {
   header?: string;
@@ -21,35 +23,39 @@ const {
   ...rest
 } = Astro.props;
 
-// Only add "at" if both header and content exist
-const resolvedLabel = [header, content].filter(Boolean).join(' at ');
+const cleanHeader = header.trim();
+const cleanContent = content.trim();
+
+const resolvedLabel = [cleanHeader, cleanContent].filter(Boolean).join(' at ');
+const displayText = [cleanHeader, cleanContent].filter(Boolean).join(' @ ');
+
+const lastSpaceIndex = displayText.lastIndexOf(' ');
+const leadingText = lastSpaceIndex === -1 ? '' : displayText.slice(0, lastSpaceIndex + 1);
+const lastWord = lastSpaceIndex === -1 ? displayText : displayText.slice(lastSpaceIndex + 1);
 ---
 
-<Link href={href} class:list={['group/link-arrow', className]} isInternal={isInternal} label={resolvedLabel} {...rest}>
-  {insetBlock && <span class="absolute -inset-1 hidden md:block"> </span>}
-  {header && <span>{header}</span>}
-  <span class="items-center">
-    {header && content ? ` @ ${content}` : content}
-    <!-- pr-5 for a clean outline when the link is hovered -->
-    <span class="relative pr-5">
-      <svg
-        class:list={[
-          'absolute bottom-0.5 h-4 w-4 transition-transform duration-200 group-hocus/link-arrow:translate-x-1',
-          isInternal ? 'left-0.5 rotate-45' : 'left-0 group-hocus/link-arrow:-translate-y-1',
-        ]}
-        xmlns="http://w3.org"
-        width="1em"
-        height="1em"
-        viewBox="0 0 24 24"
-      >
-        <path
-          fill="none"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="3"
-          d="M17.657 6.343L6.343 17.657M18 14V6h-8"></path>
-      </svg>
+<Link
+  href={href}
+  class={twMerge('group/link-arrow', className)}
+  isInternal={isInternal}
+  label={resolvedLabel}
+  {...rest}
+>
+  {insetBlock && <span class="absolute -inset-1 hidden md:block" />}
+  <span>
+    {leadingText}
+    <span class="inline-block leading-0 whitespace-nowrap">
+      {lastWord}
+      <!-- pr-5.5 for a clean outline when the link is hovered -->
+      <span class="relative pr-5.5">
+        <Icon
+          name={isInternal ? 'mingcute:arrow-right-fill' : 'mingcute:arrow-right-up-fill'}
+          class:list={[
+            'absolute bottom-0.5 left-0.5 h-4 w-4 transition-transform duration-200 group-hocus/link-arrow:translate-x-1',
+            isInternal ? '' : 'group-hocus/link-arrow:-translate-y-1',
+          ]}
+        />
+      </span>
     </span>
   </span>
 </Link>

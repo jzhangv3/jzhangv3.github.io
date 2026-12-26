@@ -1,0 +1,182 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import type { Props as LayoutProps } from '~/layouts/Layout.astro';
+
+export type Props = Pick<LayoutProps, 'metadata'>;
+
+const { metadata } = Astro.props;
+---
+
+<Layout metadata={metadata}>
+  <div id="ripple-div" aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none">
+    <!-- Base dot color: bg-* | Active ripple color: text-* -->
+    <canvas id="dot-canvas" class="pointer-events-none block h-full w-full bg-border text-primary"></canvas>
+  </div>
+  <slot />
+</Layout>
+
+<script>
+  function initDotRipple() {
+    const canvas = document.getElementById('dot-canvas') as HTMLCanvasElement;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const SPACING = 24;
+    const BASE_RADIUS = 1.2;
+    const MAX_RADIUS = 3.0;
+    const WAVE_SPEED = 7;
+    const WAVE_WIDTH = 70;
+    const DISPLACEMENT = 8;
+    const MAX_WAVE_RADIUS = 500;
+
+    let dots: Array<{ x: number; y: number }> = [];
+    const ripples: Array<{ x: number; y: number; radius: number }> = [];
+    let animationFrameId: number | null = null;
+    let width = 0;
+    let height = 0;
+
+    function getCanvasColors() {
+      canvas.style.backgroundColor = '';
+      const styles = getComputedStyle(canvas);
+      const base = styles.backgroundColor || '#fef9c2';
+      const active = styles.color || '#bb4d00';
+      canvas.style.backgroundColor = 'transparent';
+      return { base, active };
+    }
+
+    function buildGrid() {
+      const dpr = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      dots = [];
+      const cols = Math.floor(width / SPACING);
+      const rows = Math.floor(height / SPACING);
+      const offsetX = (width - cols * SPACING) / 2;
+      const offsetY = (height - rows * SPACING) / 2;
+
+      for (let i = 0; i <= cols; i++) {
+        for (let j = 0; j <= rows; j++) {
+          dots.push({
+            x: offsetX + i * SPACING,
+            y: offsetY + j * SPACING,
+          });
+        }
+      }
+
+      draw();
+    }
+
+    function draw() {
+      ctx!.clearRect(0, 0, width, height);
+
+      const { base, active } = getCanvasColors();
+
+      for (const dot of dots) {
+        let offsetX = 0;
+        let offsetY = 0;
+        let maxColorStrength = 0;
+        let maxMotionStrength = 0;
+
+        for (const ripple of ripples) {
+          const dx = dot.x - ripple.x;
+          const dy = dot.y - ripple.y;
+          const dist = Math.hypot(dx, dy);
+          const distFromWavefront = Math.abs(dist - ripple.radius);
+
+          if (distFromWavefront < WAVE_WIDTH && dist > 0) {
+            const waveProfile = Math.cos((distFromWavefront / WAVE_WIDTH) * (Math.PI / 2));
+            const decay = Math.max(0, 1 - ripple.radius / MAX_WAVE_RADIUS);
+
+            const colorStrength = waveProfile * decay;
+            const motionStrength = waveProfile * Math.pow(decay, 3);
+
+            const angle = Math.atan2(dy, dx);
+            offsetX += Math.cos(angle) * motionStrength * DISPLACEMENT;
+            offsetY += Math.sin(angle) * motionStrength * DISPLACEMENT;
+
+            if (colorStrength > maxColorStrength) {
+              maxColorStrength = colorStrength;
+            }
+            if (motionStrength > maxMotionStrength) {
+              maxMotionStrength = motionStrength;
+            }
+          }
+        }
+
+        const radius = BASE_RADIUS + (MAX_RADIUS - BASE_RADIUS) * maxMotionStrength;
+
+        ctx!.beginPath();
+        ctx!.arc(dot.x + offsetX, dot.y + offsetY, radius, 0, Math.PI * 2);
+
+        if (maxColorStrength > 0.005) {
+          const easedPct = ((1 - Math.pow(1 - maxColorStrength, 2)) * 100).toFixed(1);
+          ctx!.fillStyle = `color-mix(in oklch, ${active} ${easedPct}%, ${base})`;
+        } else {
+          ctx!.fillStyle = base;
+        }
+
+        ctx!.fill();
+      }
+    }
+
+    function animate() {
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        ripples[i].radius += WAVE_SPEED;
+        if (ripples[i].radius >= MAX_WAVE_RADIUS) {
+          ripples.splice(i, 1);
+        }
+      }
+
+      draw();
+
+      if (ripples.length > 0) {
+        animationFrameId = requestAnimationFrame(animate);
+      } else {
+        animationFrameId = null;
+      }
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      ripples.push({
+        x: event.clientX,
+        y: event.clientY,
+        radius: 0,
+      });
+
+      if (!animationFrameId) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    const themeObserver = new MutationObserver(() => draw());
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('resize', buildGrid);
+    buildGrid();
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        window.removeEventListener('pointerdown', handlePointerDown);
+        window.removeEventListener('resize', buildGrid);
+        themeObserver.disconnect();
+      },
+      { once: true }
+    );
+  }
+
+  initDotRipple();
+  document.addEventListener('astro:after-swap', initDotRipple);
+</script>
