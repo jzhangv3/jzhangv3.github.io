@@ -1,0 +1,210 @@
+---
+import { twMerge } from 'tailwind-merge';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  id="ripple-div"
+  transition:persist
+  aria-hidden="true"
+  class={twMerge('pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none', className)}
+>
+  <!-- Base dot color: bg-* | Active ripple color: text-* -->
+  <canvas id="dot-canvas" class="pointer-events-none block h-full w-full bg-border text-primary"></canvas>
+</div>
+
+<script>
+  import { registerCursorModifier } from '~/utils/cursor';
+
+  const SPACING = 24;
+  const BASE_RADIUS = 1.2;
+  const MAX_RADIUS = 3.0;
+  const WAVE_SPEED = 7;
+  const WAVE_WIDTH = 70;
+  const DISPLACEMENT = 8;
+  const MAX_WAVE_RADIUS = 500;
+  const TWO_PI = Math.PI * 2;
+  const HALF_PI_OVER_WIDTH = Math.PI / 2 / WAVE_WIDTH;
+
+  function initDotRipple() {
+    const canvas = document.getElementById('dot-canvas') as HTMLCanvasElement | null;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx || canvas.dataset.initialized) return;
+    canvas.dataset.initialized = 'true';
+
+    let dots = new Float32Array(0);
+    const ripples: Array<{ x: number; y: number; radius: number }> = [];
+    const activeDots: Array<{ x: number; y: number; r: number; pct: string }> = [];
+    let rafId = 0;
+    let resizeRaf = 0;
+    let width = 0;
+    let height = 0;
+    let baseColor = '#fef9c2';
+    let activeColor = '#bb4d00';
+
+    function refreshColors() {
+      canvas!.style.backgroundColor = '';
+      const styles = getComputedStyle(canvas!);
+      baseColor = styles.backgroundColor || '#fef9c2';
+      activeColor = styles.color || '#bb4d00';
+      canvas!.style.backgroundColor = 'transparent';
+    }
+
+    function buildGrid() {
+      const dpr = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      canvas!.width = width * dpr;
+      canvas!.height = height * dpr;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cols = Math.floor(width / SPACING);
+      const rows = Math.floor(height / SPACING);
+      const offsetX = (width - cols * SPACING) / 2;
+      const offsetY = (height - rows * SPACING) / 2;
+
+      dots = new Float32Array((cols + 1) * (rows + 1) * 2);
+      let idx = 0;
+      for (let i = 0; i <= cols; i++) {
+        const x = offsetX + i * SPACING;
+        for (let j = 0; j <= rows; j++) {
+          dots[idx++] = x;
+          dots[idx++] = offsetY + j * SPACING;
+        }
+      }
+
+      draw();
+    }
+
+    function draw() {
+      ctx!.clearRect(0, 0, width, height);
+      ctx!.beginPath();
+      ctx!.fillStyle = baseColor;
+
+      const hasRipples = ripples.length > 0;
+      activeDots.length = 0;
+
+      for (let i = 0; i < dots.length; i += 2) {
+        const dotX = dots[i];
+        const dotY = dots[i + 1];
+
+        if (!hasRipples) {
+          ctx!.moveTo(dotX + BASE_RADIUS, dotY);
+          ctx!.arc(dotX, dotY, BASE_RADIUS, 0, TWO_PI);
+          continue;
+        }
+
+        let offsetX = 0;
+        let offsetY = 0;
+        let maxColor = 0;
+        let maxMotion = 0;
+
+        for (let r = 0; r < ripples.length; r++) {
+          const ripple = ripples[r];
+          const dx = dotX - ripple.x;
+          const dy = dotY - ripple.y;
+
+          const bound = ripple.radius + WAVE_WIDTH;
+          if (dx > bound || dx < -bound || dy > bound || dy < -bound) continue;
+
+          const dist = Math.hypot(dx, dy);
+          const distFromFront = Math.abs(dist - ripple.radius);
+
+          if (distFromFront < WAVE_WIDTH && dist > 0) {
+            const profile = Math.cos(distFromFront * HALF_PI_OVER_WIDTH);
+            const decay = 1 - ripple.radius / MAX_WAVE_RADIUS;
+            const decay3 = decay * decay * decay;
+
+            const colorStrength = profile * decay;
+            const motionStrength = profile * decay3;
+
+            const invDist = (motionStrength * DISPLACEMENT) / dist;
+            offsetX += dx * invDist;
+            offsetY += dy * invDist;
+
+            if (colorStrength > maxColor) maxColor = colorStrength;
+            if (motionStrength > maxMotion) maxMotion = motionStrength;
+          }
+        }
+
+        if (maxColor <= 0.005) {
+          ctx!.moveTo(dotX + BASE_RADIUS, dotY);
+          ctx!.arc(dotX, dotY, BASE_RADIUS, 0, TWO_PI);
+        } else {
+          // Queue active dots so the base path isn't overwritten mid-loop
+          activeDots.push({
+            x: dotX + offsetX,
+            y: dotY + offsetY,
+            r: BASE_RADIUS + (MAX_RADIUS - BASE_RADIUS) * maxMotion,
+            pct: ((1 - (1 - maxColor) * (1 - maxColor)) * 100).toFixed(1),
+          });
+        }
+      }
+
+      // 1. Render all static base dots in one draw call
+      ctx!.fill();
+
+      // 2. Render only the ripple-affected dots on top
+      for (let i = 0; i < activeDots.length; i++) {
+        const d = activeDots[i];
+        ctx!.beginPath();
+        ctx!.fillStyle = `color-mix(in oklch, ${activeColor} ${d.pct}%, ${baseColor})`;
+        ctx!.arc(d.x, d.y, d.r, 0, TWO_PI);
+        ctx!.fill();
+      }
+    }
+
+    function animate() {
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        ripples[i].radius += WAVE_SPEED;
+        if (ripples[i].radius >= MAX_WAVE_RADIUS) {
+          ripples.splice(i, 1);
+        }
+      }
+
+      draw();
+
+      if (ripples.length > 0) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    registerCursorModifier({
+      onDown: ({ x, y }) => {
+        ripples.push({ x, y, radius: 0 });
+        if (rafId === 0) rafId = requestAnimationFrame(animate);
+      },
+    });
+
+    const themeObserver = new MutationObserver(() => {
+      refreshColors();
+      draw();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    window.addEventListener('resize', () => {
+      if (resizeRaf !== 0) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        buildGrid();
+      });
+    });
+
+    refreshColors();
+    buildGrid();
+  }
+
+  initDotRipple();
+  document.addEventListener('astro:after-swap', initDotRipple);
+</script>

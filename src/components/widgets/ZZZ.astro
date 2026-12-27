@@ -1,0 +1,99 @@
+---
+import { getImage } from 'astro:assets';
+import bangbooRaw from '~/assets/images/bangboo.gif';
+
+const bangboo = await getImage({
+  src: bangbooRaw,
+  format: 'webp',
+  width: 96,
+  quality: 80,
+});
+---
+
+<bangboo-hover
+  data-bangboo-hover
+  class="group relative -m-8 inline-block p-8 data-[hovered]:text-text-muted lg:text-primary"
+  aria-label="ZZZ (Zenless Zone Zero)"
+>
+  <span class="inline-block font-bold tracking-wide group-data-[hovered]:animate-jitter">ZZZ</span>
+  <img
+    data-bangboo-cursor
+    src={bangboo.src}
+    width={bangboo.attributes.width}
+    height={bangboo.attributes.height}
+    alt=""
+    aria-hidden="true"
+    decoding="async"
+    class="pointer-events-none invisible fixed top-0 -left-6 z-50 h-auto w-12 opacity-0 transition-[opacity,visibility] will-change-transform select-none dark:invert"
+  />
+</bangboo-hover>
+
+<script>
+  import { registerCursorModifier } from '~/utils/cursor';
+
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  class BangbooHover extends HTMLElement {
+    private cursor: HTMLImageElement | null = null;
+    private isHovered = false;
+    private isVisible = false;
+    private cleanup?: () => void;
+    private observer?: IntersectionObserver;
+
+    private setHovered(hovered: boolean) {
+      if (!this.cursor || this.isHovered === hovered) return;
+      this.isHovered = hovered;
+      this.toggleAttribute('data-hovered', hovered);
+      this.cursor.style.visibility = hovered ? 'visible' : 'hidden';
+      this.cursor.style.opacity = hovered ? '1' : '0';
+    }
+
+    private evaluate = (x: number, y: number, target: Node | null) => {
+      if (!this.isVisible) return;
+      const isOver = target !== null && this.contains(target);
+      if (isOver && this.cursor) {
+        this.cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      }
+      this.setHovered(isOver);
+    };
+
+    connectedCallback() {
+      if (!supportsHover) return;
+      this.cursor = this.querySelector<HTMLImageElement>('[data-bangboo-cursor]');
+      if (!this.cursor) return;
+
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.isVisible = entry.isIntersecting;
+        if (!this.isVisible) this.setHovered(false);
+      });
+      this.observer.observe(this);
+
+      this.cleanup = registerCursorModifier({
+        onMove: ({ x, y, target, source }) => {
+          if (source === 'mouse') this.evaluate(x, y, target);
+        },
+        onScroll: this.evaluate,
+        onLeave: () => this.setHovered(false),
+      });
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.cleanup?.();
+      this.cursor = null;
+    }
+  }
+
+  if (!customElements.get('bangboo-hover')) {
+    customElements.define('bangboo-hover', BangbooHover);
+  }
+</script>
+
+<style>
+  @media (hover: hover) and (pointer: fine) {
+    [data-bangboo-hover][data-hovered],
+    [data-bangboo-hover][data-hovered] * {
+      cursor: none;
+    }
+  }
+</style>
