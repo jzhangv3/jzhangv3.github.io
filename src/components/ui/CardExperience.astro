@@ -3,24 +3,23 @@ import LinkArrow from '~/components/ui/LinkArrow.astro';
 import Link from '~/components/widgets/Link.astro';
 import Date from '~/components/widgets/Date.astro';
 import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
 
 interface Props {
+  class?: string;
   company: string;
-
   position: string;
   otherPositions?: string[];
-
   link: string;
-  otherLinks?: { name: string; href: string }[];
-
+  otherLinks?: { name: string; href: string; icon?: string }[];
   startDate: string;
   endDate: string;
-
   description: string;
   tags?: string[];
 }
 
 const {
+  class: className,
   company,
   position,
   otherPositions = [],
@@ -30,43 +29,50 @@ const {
   endDate,
   description,
   tags = [],
-} = Astro.props as Props;
+} = Astro.props;
 ---
 
 <div
-  class="text-muted relative -mx-4 grid gap-2 rounded-lg border-y border-y-transparent p-4 group-hover/cards:opacity-80 hover:opacity-100 md:-mx-6 md:grid-cols-[10rem_1fr] md:px-6 hocus-within:border-t-white/10 hocus-within:border-b-black/10 hocus-within:bg-border/70"
+  data-anchor-card
+  tabindex="-1"
+  class={twMerge(
+    'relative -mx-4 grid cursor-pointer items-center gap-2 rounded-lg px-4 py-6 transition-opacity outline-none group-hover/cards:opacity-80 hover:opacity-100 focus:opacity-100 focus-within:opacity-100 md:-mx-6 md:grid-cols-[10rem_1fr] md:px-6',
+    className
+  )}
 >
-  <header class="text-sm font-medium uppercase">
+  <!-- Row 1, Col 1 -->
+  <header class="flex items-center text-sm leading-none font-medium uppercase">
     <Date date={startDate} endDate={endDate} />
   </header>
-  <div class="flex flex-col gap-2">
-    <div>
-      <h3 class="text-lg leading-tight font-medium">
-        <div>
-          <LinkArrow href={link} header={position} content={company} insetBlock={true} />
+
+  <!-- Row 1, Col 2 -->
+  <div class="flex flex-col justify-center">
+    <h3 class="leading-none">
+      <LinkArrow href={link} header={position} content={company} insetBlock />
+    </h3>
+    {
+      otherPositions.length > 0 && (
+        <div role="group" aria-label="Other positions" class="text-lg font-medium">
+          {otherPositions.map((otherPosition, index) => (
+            <span data-index={index} class="block items-center leading-tight" aria-hidden="true">
+              {otherPosition}
+            </span>
+          ))}
         </div>
-      </h3>
-      {
-        otherPositions.length > 0 && (
-          // For each
-          <div role="group" aria-label="Other positions" class="text-lg font-medium">
-            {otherPositions.map((otherPosition, index) => (
-              <span data-index={index} class="block items-center leading-tight" aria-hidden="true">
-                {otherPosition}
-              </span>
-            ))}
-          </div>
-        )
-      }
-    </div>
+      )
+    }
+  </div>
+
+  <!-- Row 2, Col 2 -->
+  <div class="flex flex-col gap-2 md:col-start-2">
     <p>{description}</p>
     {
       otherLinks.length > 0 && (
         <div class="flex flex-wrap gap-2">
           {otherLinks.map((otherLink) => (
             <Link href={otherLink.href} title={otherLink.name} class="z-1 flex items-center gap-0.5 font-medium">
-              <Icon name="mingcute:link-fill" />
-              {otherLink.name}
+              <Icon name={otherLink.icon || 'mingcute:link-fill'} class="h-4 w-4" />
+              <span>{otherLink.name}</span>
             </Link>
           ))}
         </div>
@@ -74,14 +80,31 @@ const {
     }
     {
       tags.length > 0 && (
-        <ul class="mt-2 flex flex-wrap gap-2">
+        <ul aria-label="Technologies and skills" class="mt-1.5 flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <li>
-              <div class="rounded-full bg-primary-hover/6 px-3 py-1.5 text-xs font-medium text-primary">{tag}</div>
-            </li>
+            <li class="rounded-full bg-primary-hover/6 px-3 py-1.5 text-xs font-medium text-primary">{tag}</li>
           ))}
         </ul>
       )
     }
   </div>
 </div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const card = target.closest<HTMLElement>('[data-anchor-card]');
+    if (!card || window.getSelection()?.toString()) return;
+
+    // Only focus the card if the user didn't click an interactive link inside it
+    if (!target.closest('a, button')) {
+      card.focus({ preventScroll: true });
+    }
+
+    card.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+      inline: 'nearest',
+    });
+  });
+</script>

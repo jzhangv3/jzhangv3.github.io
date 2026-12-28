@@ -20,12 +20,10 @@ const title = code ? `Error ${code}` : 'Unknown Error';
     id="content"
     class="my-auto flex flex-col items-center justify-center gap-8 px-side-padding pb-8 text-center transition-opacity"
   >
-    <h1
-      class="inline-block animate-jitter text-[calc(var(--text-header)*4)] leading-none font-black text-text-muted select-none dark:text-text"
-    >
+    <h1 class="inline-block animate-jitter text-[calc(var(--text-header)*4)] leading-none font-black select-none">
       {code}
     </h1>
-    <p id="error-message" class="rounded-full bg-bg text-text-muted">{errorMessage}</p>
+    <p id="error-message" class="rounded-full bg-bg">{errorMessage}</p>
     <LinkArrow
       id="go-home-link"
       href={getHomePermalink()}

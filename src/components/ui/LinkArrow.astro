@@ -9,7 +9,6 @@ interface Props extends HTMLAttributes<'a'> {
   content?: string;
   href: string;
   isInternal?: boolean;
-  basic?: boolean;
   insetBlock?: boolean;
 }
 
@@ -23,39 +22,33 @@ const {
   ...rest
 } = Astro.props;
 
-const cleanHeader = header.trim();
-const cleanContent = content.trim();
+const parts = [header.trim(), content.trim()].filter(Boolean);
+const resolvedLabel = parts.join(' at ');
+const displayText = parts.join(' @ ');
 
-const resolvedLabel = [cleanHeader, cleanContent].filter(Boolean).join(' at ');
-const displayText = [cleanHeader, cleanContent].filter(Boolean).join(' @ ');
-
-const lastSpaceIndex = displayText.lastIndexOf(' ');
-const leadingText = lastSpaceIndex === -1 ? '' : displayText.slice(0, lastSpaceIndex + 1);
-const lastWord = lastSpaceIndex === -1 ? displayText : displayText.slice(lastSpaceIndex + 1);
+const splitIdx = displayText.lastIndexOf(' ') + 1;
+const leadingText = displayText.slice(0, splitIdx);
+const lastWord = displayText.slice(splitIdx);
 ---
 
 <Link
   href={href}
-  class={twMerge('group/link-arrow', className)}
+  class={twMerge('group/link-arrow text-lg leading-tight font-semibold', className)}
   isInternal={isInternal}
   label={resolvedLabel}
   {...rest}
 >
-  {insetBlock && <span class="absolute -inset-1 hidden md:block" />}
-  <span>
-    {leadingText}
-    <span class="inline-block leading-0 whitespace-nowrap">
-      {lastWord}
-      <!-- pr-5.5 for a clean outline when the link is hovered -->
-      <span class="relative pr-5.5">
-        <Icon
-          name={isInternal ? 'mingcute:arrow-right-fill' : 'mingcute:arrow-right-up-fill'}
-          class:list={[
-            'absolute bottom-0.5 left-0.5 h-4 w-4 transition-transform duration-200 group-hocus/link-arrow:translate-x-1',
-            isInternal ? '' : 'group-hocus/link-arrow:-translate-y-1',
-          ]}
-        />
-      </span>
-    </span>
+  {insetBlock && <span class="absolute -inset-1 hidden md:block" aria-hidden="true" />}
+  <!-- pr-5.5 for a clean outline when the link is hovered -->
+  {leadingText}<span class="relative inline-block pr-5.5 align-baseline leading-none whitespace-nowrap">
+    {lastWord}
+    <Icon
+      aria-hidden="true"
+      name={isInternal ? 'mingcute:arrow-right-fill' : 'mingcute:arrow-right-up-fill'}
+      class:list={[
+        'absolute right-1 bottom-0 h-4 w-4 transition-transform duration-200 group-hocus/link-arrow:translate-x-1',
+        !isInternal && 'group-hocus/link-arrow:-translate-y-1',
+      ]}
+    />
   </span>
 </Link>

@@ -1,0 +1,85 @@
+---
+import { twMerge } from 'tailwind-merge';
+
+interface Props {
+  class?: string;
+  anchorClass?: string;
+}
+
+const { class: className, anchorClass } = Astro.props;
+---
+
+<ol
+  data-card-group
+  class={twMerge(
+    'card-group group/cards relative flex flex-col gap-4',
+    '*:data-anchor-card:opacity-100 *:data-anchor-card:transition-opacity *:data-anchor-card:duration-(--duration-exit) *:data-anchor-card:ease-in',
+    'hover:*:data-anchor-card:not-hover:not-focus-within:opacity-60',
+    'focus-within:*:data-anchor-card:not-focus-within:opacity-60',
+    className
+  )}
+>
+  <div
+    aria-hidden="true"
+    data-card-backdrop
+    class={twMerge(
+      'card-backdrop pointer-events-none absolute -z-10 rounded-lg border-y border-t-white/10 border-b-black/10 bg-border/70',
+      'opacity-0 group-hover/cards:opacity-100 group-focus-within/cards:opacity-100',
+      'starting:group-hover/cards:opacity-0 starting:group-focus-within/cards:opacity-0',
+      anchorClass
+    )}
+  >
+  </div>
+  <slot />
+</ol>
+
+<style>
+  .card-group {
+    --duration-exit: calc(var(--default-transition-duration) + 200ms);
+
+    anchor-scope: --active-card;
+  }
+
+  .card-group :global([data-anchor-card][data-last-active]) {
+    anchor-name: --active-card;
+  }
+
+  .card-backdrop {
+    position-anchor: --active-card;
+
+    transition:
+      opacity var(--duration-exit) ease-in,
+      inset var(--default-transition-duration) ease-out;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+  }
+
+  .card-group:hover .card-backdrop,
+  .card-group:focus-within .card-backdrop {
+    transition-duration: var(--default-transition-duration);
+  }
+
+  @starting-style {
+    .card-group:hover .card-backdrop,
+    .card-group:focus-within .card-backdrop {
+      inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-card-group]').forEach((group) => {
+    let lastAnchorElement: HTMLElement | null = null;
+
+    const handleActivate = (e: Event) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('[data-anchor-card]');
+      if (!card || card === lastAnchorElement) return;
+
+      lastAnchorElement?.removeAttribute('data-last-active');
+      card.setAttribute('data-last-active', '');
+      lastAnchorElement = card;
+    };
+
+    group.addEventListener('pointerover', handleActivate);
+    group.addEventListener('focusin', handleActivate);
+  });
+</script>

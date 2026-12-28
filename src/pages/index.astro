@@ -3,16 +3,17 @@ import Layout from '~/layouts/Layout.astro';
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import { Icon } from 'astro-icon/components';
 import CardExperience from '~/components/ui/CardExperience.astro';
-import ZZZ from '~/components/ui/ZZZ.astro';
+import ZZZ from '~/components/widgets/ZZZ.astro';
 import Link from '~/components/widgets/Link.astro';
 import LinkArrow from '~/components/ui/LinkArrow.astro';
+import CardGroup from '~/components/ui/CardGroup.astro';
 
 const experiences: {
   company: string;
   position: string;
   otherPositions?: string[];
   link: string;
-  otherLinks?: { name: string; href: string }[];
+  otherLinks?: { name: string; href: string; icon?: string }[];
   startDate: string;
   endDate: string;
   description: string;
@@ -43,15 +44,15 @@ const experiences: {
 ---
 
 <Layout metadata={{ title: 'Jimmy Zhang', useTitleTemplate: false }}>
-  <div class="mx-auto max-w-7xl py-12 md:py-16 lg:grid lg:grid-cols-[30rem_1fr] lg:py-0">
+  <div class="mx-auto max-w-7xl py-12 md:py-16 lg:grid lg:grid-cols-[clamp(28rem,12rem+25vw,30rem)_1fr] lg:py-0">
     <aside
       class="flex w-full scrollbar-none flex-col gap-4 px-side-padding lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-20"
     >
       <h1 class="text-header leading-none font-bold tracking-tight">
         <Link href="/" title="Jimmy Zhang" isInternal>Jimmy Zhang</Link>
       </h1>
-      <subtitle class="text-lg font-medium lg:text-xl">Frontend Engineer</subtitle>
-      <p class="max-w-64 text-text-muted">I collect various design patterns scattered throughout the web.</p>
+      <subtitle class="text-lg font-medium text-text-bright lg:text-xl">Frontend Engineer</subtitle>
+      <p class="max-w-64">I collect various design patterns scattered throughout the web.</p>
       <div class="flex gap-4 pt-3.5">
         <Link href="https://github.com/jzhangv3" title="GitHub">
           <Icon name="mingcute:github-line" class="h-6 w-6" />
@@ -63,9 +64,9 @@ const experiences: {
       </div>
     </aside>
     <main id="content" class="flex w-full flex-col gap-16 px-side-padding max-lg:mt-16 lg:overflow-y-auto lg:py-20">
-      <section class="flex flex-col gap-4 text-text-muted">
+      <section class="flex flex-col gap-4">
         <h2
-          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text uppercase backdrop-blur-md lg:sr-only"
+          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text-bright uppercase backdrop-blur-md lg:sr-only"
         >
           About
         </h2>
@@ -96,13 +97,13 @@ const experiences: {
           In my spare time, I enjoy playing badminton, and catching up on some <ZZZ />
         </p>
       </section>
-      <section class="flex flex-col gap-4 text-text-muted">
+      <section class="flex flex-col gap-4">
         <h2
-          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text uppercase backdrop-blur-md lg:sr-only"
+          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text-bright uppercase backdrop-blur-md lg:sr-only"
         >
           Experience
         </h2>
-        <ol class="group/cards flex flex-col gap-4">
+        <CardGroup>
           {
             experiences.map((experience) => (
               <li>
@@ -120,14 +121,14 @@ const experiences: {
               </li>
             ))
           }
-        </ol>
-        <div class="leading-tight font-medium">
+        </CardGroup>
+        <div>
           <LinkArrow href="/resume.pdf" header="View Full Résumé" />
         </div>
       </section>
-      <section class="flex flex-col gap-4 text-text-muted">
+      <section class="flex flex-col gap-4">
         <h2
-          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text uppercase backdrop-blur-md lg:sr-only"
+          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text-bright uppercase backdrop-blur-md lg:sr-only"
         >
           Projects
         </h2>

@@ -18,7 +18,7 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
 @theme inline {
   /* Theme variables */
   --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
+  --color-text-bright: var(--text-bright);
 
   --color-bg: var(--bg);
   --color-border: var(--border);

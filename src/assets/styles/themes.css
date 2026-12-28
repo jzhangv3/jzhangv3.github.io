@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 :root {
-  --text: var(--color-amber-800);
-  --text-muted: var(--color-stone-700);
+  --text: var(--color-stone-700);
+  --text-bright: var(--color-stone-900);
 
   --bg: var(--color-stone-50);
   --border: var(--color-yellow-50);
@@ -19,8 +19,8 @@
 }
 
 .dark {
-  --text: var(--color-stone-100);
-  --text-muted: var(--color-stone-400);
+  --text: var(--color-stone-400);
+  --text-bright: var(--color-stone-100);
 
   --bg: var(--color-stone-900);
   --border: var(--color-stone-800);
