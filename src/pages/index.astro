@@ -7,6 +7,7 @@ import ZZZ from '~/components/widgets/ZZZ.astro';
 import Link from '~/components/widgets/Link.astro';
 import LinkArrow from '~/components/ui/LinkArrow.astro';
 import CardGroup from '~/components/ui/CardGroup.astro';
+import CardProject from '~/components/ui/CardProject.astro';
 
 const experiences: {
   company: string;
@@ -39,6 +40,28 @@ const experiences: {
     description:
       'Authored a research paper evaluating the accuracy of kriging versus IDW spatial interpolation methods for regional AQI modeling by analyzing EPA AirNow data during the 2023 Canadian wildfires.',
     tags: ['Python', 'Data Science', 'GIS', 'Air Quality'],
+  },
+];
+
+const projects: {
+  title: string;
+  subtitle?: string;
+  image: string;
+  imageAlt: string;
+  link: string;
+  otherLinks?: { name: string; href: string }[];
+  description: string;
+  tags?: string[];
+}[] = [
+  {
+    title: 'Jupiterp',
+    subtitle: 'UMD Course Planner',
+    image: '/images/projects/jupiterp.png',
+    imageAlt: 'Screenshot of Jupiterp course planner',
+    link: 'https://jupiterp.com',
+    otherLinks: [{ name: 'GitHub', href: 'https://github.com/Jupiterp-UMD/Jupiterp' }],
+    description: 'An open-source UMD course planner with 6,000+ monthly users.',
+    tags: ['Svelte', 'Tailwind CSS', 'UI/UX'],
   },
 ];
 ---
@@ -132,7 +155,24 @@ const experiences: {
         >
           Projects
         </h2>
-        <!-- TODO -->
+        <CardGroup>
+          {
+            projects.map((project) => (
+              <li>
+                <CardProject
+                  title={project.title}
+                  {...(project.subtitle !== undefined ? { subtitle: project.subtitle } : {})}
+                  image={project.image}
+                  imageAlt={project.imageAlt}
+                  link={project.link}
+                  {...(project.otherLinks !== undefined ? { otherLinks: project.otherLinks } : {})}
+                  description={project.description}
+                  {...(project.tags !== undefined ? { tags: project.tags } : {})}
+                />
+              </li>
+            ))
+          }
+        </CardGroup>
       </section>
       <footer class="h-8 bg-border"><!-- footer --></footer>
     </main>

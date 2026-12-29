@@ -1,0 +1,118 @@
+---
+import CardBase, { type OtherLink } from '~/components/widgets/CardBase.astro';
+import LinkArrow from '~/components/ui/LinkArrow.astro';
+import Link from '~/components/widgets/Link.astro';
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { twMerge } from 'tailwind-merge';
+
+const localImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/images/**/*.{jpeg,jpg,png,tiff,webp,gif,svg,avif}'
+);
+
+interface Props {
+  class?: string;
+  title: string;
+  subtitle?: string;
+  image?: string;
+  imageAlt?: string;
+  link: string;
+  otherLinks?: OtherLink[];
+  description: string;
+  tags?: string[];
+}
+
+const {
+  class: className,
+  title,
+  subtitle,
+  image,
+  imageAlt = '',
+  link,
+  otherLinks = [],
+  description,
+  tags = [],
+} = Astro.props;
+
+let resolvedImage: ImageMetadata | undefined;
+
+if (image) {
+  const globKey = image.replace(/^~\/assets\/images\//, '/src/assets/images/');
+  const loader = localImages[globKey];
+
+  if (loader) {
+    resolvedImage = (await loader()).default;
+  } else {
+    console.warn(`[CardProject] Local image not found: ${image}`);
+  }
+}
+
+const hasOtherLinks = otherLinks.length > 0;
+---
+
+<CardBase
+  class={twMerge(
+    '@sm:grid-cols-[minmax(12rem,25rem)_minmax(8rem,1fr)]',
+    '@xl:grid-cols-[minmax(10rem,2fr)_6fr] @xl:grid-rows-[auto_1fr]',
+    className
+  )}
+>
+  <h3 class="leading-5.5 @sm:col-span-full @xl:col-span-1 @xl:col-start-2">
+    <LinkArrow href={link} header={title} content={subtitle} insetBlock={true} />
+  </h3>
+
+  <div class="contents @xl:col-start-2 @xl:flex @xl:flex-col @xl:gap-2 @xl:self-start">
+    <p class="@sm:col-span-full">
+      {description}
+    </p>
+
+    {
+      hasOtherLinks && (
+        <div class="flex flex-wrap gap-3 @sm:col-span-full">
+          {otherLinks.map((otherLink) => (
+            <Link
+              href={otherLink.href}
+              title={otherLink.name}
+              class="z-1 inline-flex items-center gap-1 py-0.5 text-sm font-medium"
+            >
+              <Icon name="mingcute:link-fill" class="size-4" />
+              <span>{otherLink.name}</span>
+            </Link>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      tags.length > 0 && (
+        <ul class="mt-0.5 flex flex-wrap gap-1.5 self-start @sm:col-start-2 @md:mt-0 @md:gap-2">
+          {tags.map((tag) => (
+            <li>
+              <div class="rounded-full bg-primary-hover/6 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-primary @md:px-3 @md:py-1.5">
+                {tag}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  <div
+    class={twMerge(
+      'relative -z-1 mt-1 flex aspect-video w-full max-w-100 items-center justify-center self-start overflow-hidden rounded-md border-2 border-border bg-border/50 text-center text-xs font-bold group-focus-within/card:border-outline group-hover/card:border-outline @sm:col-start-1 @sm:mt-0 @xl:row-span-2 @xl:row-start-1 @xl:mt-1 @xl:text-sm',
+      hasOtherLinks ? '@sm:row-start-4' : '@sm:row-start-3'
+    )}
+  >
+    {
+      resolvedImage ? (
+        <Image src={resolvedImage} alt={imageAlt} width={400} class="size-full object-cover" />
+      ) : (
+        <span class="p-2 select-none @xl:p-4" aria-label="Image Not Available">
+          Not Available
+        </span>
+      )
+    }
+  </div>
+</CardBase>
