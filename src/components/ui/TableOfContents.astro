@@ -29,7 +29,7 @@ const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, in
   data-toc-content-selector={contentSelector}
   data-toc-heading-selector={headingSelector}
   data-toc-link-class={twMerge(
-    'font-medium transition-[font-weight,margin] aria-[current=location]:ml-1 aria-[current=location]:font-bold',
+    `font-medium transition-[font-weight,margin] aria-[current=location]:ml-1 aria-[current=location]:font-bold`,
     linkClass
   )}
   aria-label="Table of contents"
