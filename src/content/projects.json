@@ -1,0 +1,44 @@
+[
+  {
+    "id": "330-docs",
+    "order": 1,
+    "title": "330 Docs",
+    "image": "/images/330-docs.png",
+    "imageAlt": "330 Docs Search preview",
+    "link": "https://github.io",
+    "description": "Built an Astro demo converting cmsc330.github.io MDX lecture notes into HTML, featuring auto-generated navigation, tables of contents, and serverless Pagefind search.",
+    "tags": ["MDX", "Astro", "Tailwind CSS", "TypeScript"]
+  },
+  {
+    "id": "smartcheckout",
+    "order": 2,
+    "title": "SmartCheckout",
+    "builtAt": "BitCamp 2026",
+    "image": "/images/smart-checkout.png",
+    "imageAlt": "SmartCheckout Chrome Extension preview",
+    "link": "https://devpost.com",
+    "description": "Created a Chrome Extension for BitCamp 2026 that finds optimal pricing and payment methods in under a second using a local digital wallet and live page monitoring.",
+    "tags": ["Chrome Web Store", "HTML/CSS", "JavaScript"]
+  },
+  {
+    "id": "campus-coder-crew",
+    "order": 3,
+    "title": "Campus Coder Crew Website",
+    "builtAt": "CCC Club",
+    "image": "/images/campus-coder-crew.png",
+    "imageAlt": "Campus Coder Crew Website preview",
+    "link": "https://campuscoderscrew.com",
+    "description": "Built a responsive website from Figma designs for a 300+ member web development club, featuring optimized SVG assets and a custom animated sailboat hero section.",
+    "tags": ["HTML/CSS", "JavaScript"]
+  },
+  {
+    "id": "chatroom",
+    "order": 4,
+    "title": "Chatroom",
+    "image": "/images/chatroom.png",
+    "imageAlt": "Raspberry Pi Chatroom Application preview",
+    "link": "https://github.com",
+    "description": "Built a real-time WebSocket chat server hosted on a Raspberry Pi with live user tracking, demo examples, and an easy setup guide.",
+    "tags": ["Raspberry Pi", "Node.js", "HTML/CSS", "JavaScript"]
+  }
+]

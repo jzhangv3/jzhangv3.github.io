@@ -1,0 +1,23 @@
+[
+  {
+    "id": "jupiterp",
+    "company": "Jupiterp",
+    "position": "Software Engineer",
+    "link": "https://jupiterp.com",
+    "otherLinks": [{ "name": "GitHub", "href": "https://github.com/Jupiterp-UMD/Jupiterp" }],
+    "startDate": "2026-03",
+    "endDate": "Present",
+    "description": "Enhanced accessibility, mobile responsiveness, and keyboard navigation for an open-source UMD course planner with 6,000+ monthly users while modernizing the stack with Svelte 5, and automated linting.",
+    "tags": ["Svelte", "Tailwind CSS", "UI/UX", "WCAG 2.1 AA"]
+  },
+  {
+    "id": "ssai",
+    "company": "SSAI",
+    "position": "Data Science Intern",
+    "link": "https://www.ssaihq.com/",
+    "startDate": "2023-09",
+    "endDate": "2024-05",
+    "description": "Authored a research paper evaluating the accuracy of kriging versus IDW spatial interpolation methods for regional AQI modeling by analyzing EPA AirNow data during the 2023 Canadian wildfires.",
+    "tags": ["Python", "Data Science", "GIS", "Air Quality"]
+  }
+]
