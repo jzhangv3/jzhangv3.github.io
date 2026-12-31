@@ -1,12 +1,22 @@
-## Development
+## Setup & Commands
 
-When starting the dev server, use background mode:
+- Use the Node.js and pnpm versions specified in `package.json`. Install declared dependencies with `pnpm install`.
+- Add root runtime dependencies with `pnpm add -w <package>` and root development tools with `pnpm add -Dw <package>`.
+- Start the dev server with `pnpm astro dev --background`; manage it with `pnpm astro dev status`, `pnpm astro dev logs`, and `pnpm astro dev stop`.
+- Build with `pnpm run build` and preview the build with `pnpm run preview`.
+- Run `pnpm run check` before completing code changes. It runs Astro sync, TypeScript, ESLint, and Prettier.
+- `pnpm run fix` applies ESLint and Prettier fixes. Review its changes and run `pnpm run check` afterward.
 
-```
-astro dev --background
-```
+## Project Notes
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+- This is a static Astro site. Pages are in `src/pages/`, layouts in `src/layouts/`, and reusable components in `src/components/`.
+- Content collection schemas are in `src/content.config.ts`; their file-backed records are in `src/content/`.
+- Tailwind CSS v4 is configured through `@tailwindcss/vite` and `src/assets/styles/global.css`. Prefer scoped Astro styles for component-specific CSS.
+- Do not manually edit generated `.astro/` files or build output in `dist/`.
+
+## Commit Messages
+
+- Follow the existing `<type>: <short description>` style, using lowercase types such as `feat`, `fix`, and `chore`.
 
 ## Documentation
 
