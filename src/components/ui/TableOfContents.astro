@@ -1,0 +1,219 @@
+---
+import { twMerge } from 'tailwind-merge';
+
+interface Props {
+  startDepth?: number;
+  endDepth: number;
+  linkClass?: string;
+  className?: string;
+  contentSelector?: string;
+}
+
+const { startDepth = 2, endDepth, linkClass = '', className = '', contentSelector = '#content' } = Astro.props;
+
+if (!Number.isInteger(startDepth) || startDepth < 1 || startDepth > 6) {
+  throw new Error('[TableOfContents] startDepth must be an integer from 1 to 6.');
+}
+
+if (!Number.isInteger(endDepth) || endDepth < startDepth || endDepth > 6) {
+  throw new Error('[TableOfContents] endDepth must be an integer from startDepth to 6.');
+}
+
+const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, index) => `h${startDepth + index}`).join(
+  ', '
+);
+---
+
+<nav
+  data-toc
+  data-toc-content-selector={contentSelector}
+  data-toc-heading-selector={headingSelector}
+  data-toc-link-class={twMerge(
+    'font-medium transition-[font-weight,margin] aria-[current=location]:ml-1 aria-[current=location]:font-bold',
+    linkClass
+  )}
+  aria-label="Table of contents"
+  class={twMerge('relative', className)}
+>
+  <slot />
+  <ul data-toc-links class="flex flex-col gap-2 pl-4"></ul>
+  <svg
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 size-full overflow-visible"
+    preserveAspectRatio="none"
+  >
+    <path
+      data-toc-marker
+      fill="none"
+      class="stroke-primary transition-[stroke-dasharray] duration-300 ease-in-out motion-reduce:transition-none"
+      stroke-width="2"
+      stroke-dasharray="1 1000 0 1000"
+      stroke-dashoffset="1"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+</nav>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-toc]').forEach((nav) => {
+    let stop: (() => void) | undefined;
+
+    const start = () => {
+      const contentSelector = nav.dataset.tocContentSelector;
+      const content = contentSelector ? document.querySelector(contentSelector) : null;
+      const list = nav.querySelector<HTMLUListElement>('[data-toc-links]');
+      const path = nav.querySelector<SVGPathElement>('[data-toc-marker]');
+      const headingSelector = nav.dataset.tocHeadingSelector;
+      const linkClass = nav.dataset.tocLinkClass;
+
+      if (!content || !list || !path || !headingSelector || linkClass === undefined) {
+        throw new Error('[TableOfContents] Could not find its content, heading list, or marker.');
+      }
+
+      const directHeadingSelector = headingSelector
+        .split(', ')
+        .map((selector) => `:scope > ${selector}`)
+        .join(', ');
+      const sectionHeadings = new Map<HTMLElement, HTMLElement>();
+      content.querySelectorAll<HTMLElement>('section').forEach((section) => {
+        const heading = section.querySelector<HTMLElement>(directHeadingSelector);
+        if (heading) sectionHeadings.set(section, heading);
+      });
+
+      if (sectionHeadings.size === 0) {
+        nav.hidden = true;
+        return;
+      }
+
+      const slugify = (text: string) =>
+        text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'section';
+
+      const makeUniqueId = (baseId: string, element: HTMLElement) => {
+        let id = baseId;
+        let suffix = 2;
+        while (document.getElementById(id) && document.getElementById(id) !== element) id = `${baseId}-${suffix++}`;
+        return id;
+      };
+
+      const sectionLinks = new Map<HTMLElement, HTMLAnchorElement>();
+      const links = Array.from(sectionHeadings, ([section, heading]) => {
+        if (!heading.id) {
+          heading.id = makeUniqueId(slugify(heading.textContent?.trim() ?? ''), heading);
+        }
+
+        if (!section.id) section.id = makeUniqueId(`${heading.id}-section`, section);
+        section.setAttribute('aria-labelledby', heading.id);
+
+        const link = document.createElement('a');
+        link.href = `#${section.id}`;
+        link.className = linkClass;
+        link.textContent = heading.textContent?.trim() ?? '';
+        sectionLinks.set(section, link);
+
+        const item = document.createElement('li');
+        item.append(link);
+        list.append(item);
+        return link;
+      });
+
+      const activeSections = new Set<HTMLElement>();
+      const linkDistances = new Map<HTMLAnchorElement, { start: number; end: number }>();
+
+      const updateMarker = () => {
+        const totalLength = path.getTotalLength();
+        let start = totalLength;
+        let end = 0;
+
+        activeSections.forEach((section) => {
+          const link = sectionLinks.get(section);
+          const distances = link ? linkDistances.get(link) : undefined;
+          if (!distances) return;
+          start = Math.min(start, distances.start);
+          end = Math.max(end, distances.end);
+        });
+
+        path.style.display = activeSections.size > 0 ? 'inline' : 'none';
+        path.setAttribute('stroke-dasharray', `1 ${start} ${Math.max(0, end - start)} ${totalLength}`);
+      };
+
+      const drawMarker = () => {
+        const navBounds = nav.getBoundingClientRect();
+        path.setAttribute('viewBox', `0 0 ${navBounds.width} ${navBounds.height}`);
+
+        let pathData = '';
+        let previousX = 0;
+
+        links.forEach((link, index) => {
+          const bounds = link.getBoundingClientRect();
+          const x = bounds.left - navBounds.left - 8;
+          const top = bounds.top - navBounds.top;
+          const bottom = bounds.bottom - navBounds.top;
+
+          if (index === 0) {
+            pathData = `M ${x} ${top} L ${x} ${bottom}`;
+            linkDistances.set(link, { start: 0, end: 0 });
+          } else {
+            if (previousX !== x) pathData += ` L ${previousX} ${top}`;
+            pathData += ` L ${x} ${top}`;
+            path.setAttribute('d', pathData);
+            linkDistances.set(link, { start: path.getTotalLength(), end: 0 });
+            pathData += ` L ${x} ${bottom}`;
+          }
+
+          path.setAttribute('d', pathData);
+          const distances = linkDistances.get(link);
+          if (distances) distances.end = path.getTotalLength();
+          previousX = x;
+        });
+
+        updateMarker();
+      };
+
+      const intersectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const section = entry.target as HTMLElement;
+          const link = sectionLinks.get(section);
+          if (!link) return;
+
+          if (entry.isIntersecting) {
+            activeSections.add(section);
+            link.setAttribute('aria-current', 'location');
+          } else {
+            activeSections.delete(section);
+            link.removeAttribute('aria-current');
+          }
+        });
+        updateMarker();
+      });
+      const resizeObserver = new ResizeObserver(drawMarker);
+
+      sectionLinks.forEach((_, section) => intersectionObserver.observe(section));
+      resizeObserver.observe(nav);
+      drawMarker();
+
+      return () => {
+        intersectionObserver.disconnect();
+        resizeObserver.disconnect();
+        list.replaceChildren();
+        path.style.display = 'none';
+      };
+    };
+
+    const checkVisibility = () => {
+      const visible = !nav.hidden && nav.getClientRects().length > 0 && getComputedStyle(nav).display !== 'none';
+      if (visible && !stop) stop = start();
+      else if (!visible && stop) {
+        stop();
+        stop = undefined;
+      }
+    };
+
+    window.addEventListener('resize', checkVisibility);
+    checkVisibility();
+  });
+</script>

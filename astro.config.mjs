@@ -1,7 +1,9 @@
 // @ts-check
 
+import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import rehypeSectionize from '@hbsnow/rehype-sectionize';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 import icon from 'astro-icon';
@@ -13,7 +15,11 @@ export default defineConfig({
   site: SITE.site,
   base: SITE.base,
   trailingSlash: SITE.trailingSlash,
-  integrations: [sitemap(), mdx(), icon({ iconDir: 'src/assets/icons' })],
+  integrations: [
+    sitemap(),
+    mdx({ processor: unified({ rehypePlugins: [rehypeSectionize] }) }),
+    icon({ iconDir: 'src/assets/icons' }),
+  ],
 
   fonts: [
     {
