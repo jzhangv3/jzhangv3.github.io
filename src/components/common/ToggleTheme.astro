@@ -7,29 +7,34 @@ interface Props {
   iconClass?: string;
 }
 
-// Needs [5px] translation for it is not affected by the rem size scaling
-const mask_class =
-  'group-dark:-translate-x-[5px] group-dark:translate-y-[5px] origin-center transition-transform ease-in-out';
+const { label = 'Toggle dark mode', class: className = '', iconClass = '' } = Astro.props;
 
-const { label = 'Toggle Theme', class: className = '', iconClass = '' } = Astro.props;
+const maskClass =
+  'origin-center transition-transform ease-in-out motion-reduce:transition-none group-dark:-translate-x-[5px] group-dark:translate-y-[5px]';
 ---
 
-<theme-toggle style="display: contents">
-  <button class={twMerge('group cursor-pointer select-none items-center', className)} title={label} data-theme-toggle>
-    <!-- Single Combined Smooth Animated SVG -->
+<theme-toggle class="contents">
+  <button
+    type="button"
+    class={twMerge('group inline-flex cursor-pointer items-center justify-center select-none', className)}
+    aria-label={label}
+    aria-pressed="false"
+    title={label}
+    data-theme-toggle
+  >
     <svg
-      xmlns="http://www.w3.org/2000/svg"
+      xmlns="http://w3.org"
       viewBox="0 0 24 24"
-      class={twMerge('h-6 w-6 p-0.5 fill-current text-current', iconClass)}
-      height="24"
+      class={twMerge('size-6 fill-current p-0.5 text-current', iconClass)}
       width="24"
+      height="24"
+      aria-hidden="true"
     >
       <defs>
         <!-- The Mask creates the crescent moon shape by subtracting a circle -->
         <mask id="theme-toggle-mask">
           <circle cx="12" cy="12" r="12" fill="white"></circle>
-          <!-- tailwind -->
-          <circle cx="20" cy="4" r="4" fill="black" class={mask_class}></circle>
+          <circle cx="20" cy="4" r="4" fill="black" class={maskClass}></circle>
         </mask>
       </defs>
       <!-- Center Icon Core (Transforms between Full Sun and Crescent Moon) -->
@@ -38,14 +43,15 @@ const { label = 'Toggle Theme', class: className = '', iconClass = '' } = Astro.
         cy="12"
         r="5"
         mask="url(#theme-toggle-mask)"
-        class="origin-center transition-transform ease-in-out group-dark:scale-200"></circle>
+        class="origin-center transition-transform ease-in-out group-dark:scale-200 motion-reduce:transition-none"
+      ></circle>
       <!-- Outer Rays Group -->
       <g
         stroke="currentColor"
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
-        class="origin-center transition-transform ease-in-out group-dark:scale-0 group-dark:opacity-0"
+        class="origin-center transition-transform ease-in-out group-dark:scale-0 group-dark:opacity-0 motion-reduce:transition-none"
       >
         <line x1="12" y1="2" x2="12" y2="4"></line>
         <line x1="12" y1="20" x2="12" y2="22"></line>
@@ -67,12 +73,16 @@ const { label = 'Toggle Theme', class: className = '', iconClass = '' } = Astro.
     private onClick = () => {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      this.button?.setAttribute('aria-pressed', String(isDark));
       document.dispatchEvent(new Event('aw:theme-change'));
     };
 
     connectedCallback() {
       this.button = this.querySelector('button');
-      this.button?.addEventListener('click', this.onClick);
+      if (this.button) {
+        this.button.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')));
+        this.button.addEventListener('click', this.onClick);
+      }
     }
 
     disconnectedCallback() {

@@ -1,20 +1,22 @@
 ---
-import CardBase, { type OtherLink } from '~/components/widgets/CardBase.astro';
-import LinkArrow from '~/components/ui/LinkArrow.astro';
-import Link from '~/components/widgets/Link.astro';
-import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import { twMerge } from 'tailwind-merge';
 
+import LinkArrow from '~/components/ui/LinkArrow.astro';
+import CardBase, { type OtherLink } from '~/components/widgets/CardBase.astro';
+import Link from '~/components/widgets/Link.astro';
+
 const localImages = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/images/**/*.{jpeg,jpg,png,tiff,webp,gif,svg,avif}'
+  '/src/assets/images/**/*.{jpeg,jpg,png,tiff,webp,gif,svg,avif}',
+  { eager: true }
 );
 
 interface Props {
   class?: string;
   title: string;
-  subtitle?: string;
+  builtAt?: string;
   image?: string;
   imageAlt?: string;
   link: string;
@@ -26,7 +28,7 @@ interface Props {
 const {
   class: className,
   title,
-  subtitle,
+  builtAt,
   image,
   imageAlt = '',
   link,
@@ -39,11 +41,9 @@ let resolvedImage: ImageMetadata | undefined;
 
 if (image) {
   const globKey = image.replace(/^~\/assets\/images\//, '/src/assets/images/');
-  const loader = localImages[globKey];
+  resolvedImage = localImages[globKey]?.default;
 
-  if (loader) {
-    resolvedImage = (await loader()).default;
-  } else {
+  if (!resolvedImage) {
     console.warn(`[CardProject] Local image not found: ${image}`);
   }
 }
@@ -59,7 +59,7 @@ const hasOtherLinks = otherLinks.length > 0;
   )}
 >
   <h3 class="leading-5.5 @sm:col-span-full @xl:col-span-1 @xl:col-start-2">
-    <LinkArrow href={link} header={title} content={subtitle} insetBlock={true} />
+    <LinkArrow href={link} header={title} content={builtAt} insetBlock={true} />
   </h3>
 
   <div class="contents @xl:col-start-2 @xl:flex @xl:flex-col @xl:gap-2 @xl:self-start">
@@ -69,29 +69,28 @@ const hasOtherLinks = otherLinks.length > 0;
 
     {
       hasOtherLinks && (
-        <div class="flex flex-wrap gap-3 @sm:col-span-full">
+        <ul aria-label="Project links" class="z-1 flex flex-wrap gap-3 font-medium @sm:col-span-full">
           {otherLinks.map((otherLink) => (
-            <Link
-              href={otherLink.href}
-              title={otherLink.name}
-              class="z-1 inline-flex items-center gap-1 py-0.5 text-sm font-medium"
-            >
-              <Icon name="mingcute:link-fill" class="size-4" />
-              <span>{otherLink.name}</span>
-            </Link>
+            <li>
+              <Link href={otherLink.href} title={otherLink.name} class="inline-flex items-center gap-1 py-0.5">
+                <Icon name={otherLink.icon || 'mingcute:link-fill'} class="size-4" aria-hidden="true" />
+                <span>{otherLink.name}</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )
     }
 
     {
       tags.length > 0 && (
-        <ul class="mt-0.5 flex flex-wrap gap-1.5 self-start @sm:col-start-2 @md:mt-0 @md:gap-2">
+        <ul
+          aria-label="Technologies used"
+          class="mt-0.5 flex flex-wrap gap-1.5 self-start @sm:col-start-2 @md:mt-0 @md:gap-2"
+        >
           {tags.map((tag) => (
-            <li>
-              <div class="rounded-full bg-primary-hover/6 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-primary @md:px-3 @md:py-1.5">
-                {tag}
-              </div>
+            <li class="rounded-full bg-primary-hover/6 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-primary @md:px-3 @md:py-1.5">
+              {tag}
             </li>
           ))}
         </ul>
@@ -101,7 +100,7 @@ const hasOtherLinks = otherLinks.length > 0;
 
   <div
     class={twMerge(
-      'relative -z-1 mt-1 flex aspect-video w-full max-w-100 items-center justify-center self-start overflow-hidden rounded-md border-2 border-border bg-border/50 text-center text-xs font-bold group-focus-within/card:border-outline group-hover/card:border-outline @sm:col-start-1 @sm:mt-0 @xl:row-span-2 @xl:row-start-1 @xl:mt-1 @xl:text-sm',
+      'relative -z-1 mt-1 flex aspect-video w-full max-w-100 items-center justify-center self-start overflow-hidden rounded-md border-2 border-border bg-border/50 text-center font-bold group-hocus/card:border-outline @sm:col-start-1 @sm:mt-0 @xl:row-span-2 @xl:row-start-1 @xl:mt-1',
       hasOtherLinks ? '@sm:row-start-4' : '@sm:row-start-3'
     )}
   >
@@ -109,7 +108,7 @@ const hasOtherLinks = otherLinks.length > 0;
       resolvedImage ? (
         <Image src={resolvedImage} alt={imageAlt} width={400} class="size-full object-cover" />
       ) : (
-        <span class="p-2 select-none @xl:p-4" aria-label="Image Not Available">
+        <span class="select-none" aria-hidden="true">
           Not Available
         </span>
       )

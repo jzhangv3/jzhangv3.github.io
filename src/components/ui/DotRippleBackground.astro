@@ -15,7 +15,7 @@ const { class: className } = Astro.props;
   class={twMerge('pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none', className)}
 >
   <!-- Base dot color: bg-* | Active ripple color: text-* -->
-  <canvas id="dot-canvas" class="pointer-events-none block h-full w-full bg-border text-primary"></canvas>
+  <canvas id="dot-canvas" class="pointer-events-none block size-full bg-border text-primary"></canvas>
 </div>
 
 <script>

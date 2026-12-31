@@ -1,25 +1,17 @@
 ---
-import Layout from '~/layouts/Layout.astro';
-import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import { Icon } from 'astro-icon/components';
+
+import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import CardExperience from '~/components/ui/CardExperience.astro';
-import ZZZ from '~/components/widgets/ZZZ.astro';
-import Link from '~/components/widgets/Link.astro';
-import LinkArrow from '~/components/ui/LinkArrow.astro';
 import CardGroup from '~/components/ui/CardGroup.astro';
 import CardProject from '~/components/ui/CardProject.astro';
+import LinkArrow from '~/components/ui/LinkArrow.astro';
+import Link from '~/components/widgets/Link.astro';
+import ZZZ from '~/components/widgets/ZZZ.astro';
+import Layout from '~/layouts/Layout.astro';
+import type { ExperienceType, ProjectType } from '~/types';
 
-const experiences: {
-  company: string;
-  position: string;
-  otherPositions?: string[];
-  link: string;
-  otherLinks?: { name: string; href: string; icon?: string }[];
-  startDate: string;
-  endDate: string;
-  description: string;
-  tags?: string[];
-}[] = [
+const experiences: ExperienceType[] = [
   {
     company: 'Jupiterp',
     position: 'Software Engineer',
@@ -43,25 +35,44 @@ const experiences: {
   },
 ];
 
-const projects: {
-  title: string;
-  subtitle?: string;
-  image: string;
-  imageAlt: string;
-  link: string;
-  otherLinks?: { name: string; href: string }[];
-  description: string;
-  tags?: string[];
-}[] = [
+const projects: ProjectType[] = [
   {
-    title: 'Jupiterp',
-    subtitle: 'UMD Course Planner',
-    image: '/images/projects/jupiterp.png',
-    imageAlt: 'Screenshot of Jupiterp course planner',
-    link: 'https://jupiterp.com',
-    otherLinks: [{ name: 'GitHub', href: 'https://github.com/Jupiterp-UMD/Jupiterp' }],
-    description: 'An open-source UMD course planner with 6,000+ monthly users.',
-    tags: ['Svelte', 'Tailwind CSS', 'UI/UX'],
+    title: '330 Docs',
+    image: '/images/330-docs.png',
+    imageAlt: '330 Docs Search preview',
+    link: 'https://github.io',
+    description:
+      'Developed an SSG platform using Astro that transforms MDX to HTML for CMSC330 lecture notes. Engineered custom auto-generated UI elements such as hierarchical navigation and tables of contents, and integrated Pagefind for lightweight, serverless full-text search.',
+    tags: ['MDX', 'Astro', 'Tailwind CSS', 'TypeScript'],
+  },
+  {
+    title: 'SmartCheckout',
+    builtAt: 'BitCamp 2026',
+    image: '/images/smart-checkout.png',
+    imageAlt: 'SmartCheckout Chrome Extension preview',
+    link: 'https://devpost.com',
+    description:
+      'Developed a Chrome Extension to find the best pricing and payment methods for BitCamp Hackathon 2026. Created a background script that pulls live pricing data from external sources and loads results in under a second, and designed a local digital wallet with page-monitoring tools to auto-fetch data on page updates.',
+    tags: ['Chrome Web Store', 'HTML/CSS', 'JavaScript'],
+  },
+  {
+    title: 'Campus Coder Crew Website',
+    builtAt: 'CCC Club',
+    image: '/images/campus-coder-crew.png',
+    imageAlt: 'Campus Coder Crew Website preview',
+    link: 'https://campuscoderscrew.com',
+    description:
+      'Developed a website for a web development club with 300+ members by converting Figma designs into HTML. Converted Figma assets to SVGs to optimize loading speeds and UI animations, and built a dynamic layout, responsive navigation bar, and custom animated sailboat hero section.',
+    tags: ['HTML/CSS', 'JavaScript'],
+  },
+  {
+    title: 'Chatroom',
+    image: '/images/chatroom.png',
+    imageAlt: 'Raspberry Pi Chatroom Application preview',
+    link: 'https://github.com',
+    description:
+      'Developed a real-time backend server hosted on a Raspberry Pi to manage chat sessions. Added software demo examples and a setup guide to help others install and run the code easily, and integrated WebSockets for real-time user tracking and status updates.',
+    tags: ['Raspberry Pi', 'Node.js', 'HTML/CSS', 'JavaScript'],
   },
 ];
 ---
@@ -78,10 +89,10 @@ const projects: {
       <p class="max-w-64">I collect various design patterns scattered throughout the web.</p>
       <div class="flex gap-4 pt-3.5">
         <Link href="https://github.com/jzhangv3" title="GitHub">
-          <Icon name="mingcute:github-line" class="h-6 w-6" />
+          <Icon name="mingcute:github-line" class="size-6" aria-hidden="true" />
         </Link>
         <Link href="https://www.linkedin.com/in/jzhangv3/" title="LinkedIn">
-          <Icon name="mingcute:linkedin-line" class="h-6 w-6" />
+          <Icon name="mingcute:linkedin-line" class="size-6" aria-hidden="true" />
         </Link>
         <ToggleTheme />
       </div>
@@ -161,7 +172,7 @@ const projects: {
               <li>
                 <CardProject
                   title={project.title}
-                  {...(project.subtitle !== undefined ? { subtitle: project.subtitle } : {})}
+                  {...(project.builtAt !== undefined ? { builtAt: project.builtAt } : {})}
                   image={project.image}
                   imageAlt={project.imageAlt}
                   link={project.link}

@@ -1,8 +1,9 @@
 ---
-import Link from '~/components/widgets/Link.astro';
-import { Icon } from 'astro-icon/components';
 import type { HTMLAttributes } from 'astro/types';
+import { Icon } from 'astro-icon/components';
 import { twMerge } from 'tailwind-merge';
+
+import Link from '~/components/widgets/Link.astro';
 
 interface Props extends HTMLAttributes<'a'> {
   header?: string;
@@ -16,37 +17,48 @@ const {
   header = '',
   content = '',
   href,
-  isInternal = !href.startsWith('http'),
+  isInternal = !href.toLowerCase().startsWith('http'),
   insetBlock = false,
   class: className,
   ...rest
 } = Astro.props;
 
-const parts = [header.trim(), content.trim()].filter(Boolean);
-const resolvedLabel = parts.join(' at ');
-const displayText = parts.join(' @ ');
+const cleanHeader = header.trim();
+const cleanContent = content.trim();
+const hasBoth = Boolean(cleanHeader && cleanContent);
+const resolvedLabel = [cleanHeader, cleanContent].filter(Boolean).join(' at ');
 
-const splitIdx = displayText.lastIndexOf(' ') + 1;
-const leadingText = displayText.slice(0, splitIdx);
-const lastWord = displayText.slice(splitIdx);
+const textBeforeLastWord = hasBoth ? cleanContent : cleanHeader || cleanContent;
+const splitIdx = textBeforeLastWord.lastIndexOf(' ') + 1;
+const leadingText = textBeforeLastWord.slice(0, splitIdx);
+const lastWord = textBeforeLastWord.slice(splitIdx);
 ---
 
 <Link
   href={href}
-  class={twMerge('group/link-arrow text-lg leading-tight font-semibold', className)}
+  class={twMerge('group/link-arrow text-lg/tight font-semibold', className)}
   isInternal={isInternal}
   label={resolvedLabel}
   {...rest}
 >
   {insetBlock && <span class="absolute -inset-1 hidden md:block" aria-hidden="true" />}
-  <!-- pr-5.5 for a clean outline when the link is hovered -->
-  {leadingText}<span class="relative inline-block pr-5.5 align-baseline leading-none whitespace-nowrap">
+  {
+    hasBoth && (
+      <>
+        {cleanHeader}&nbsp;
+        <span class="relative text-transparent selection:text-selection-bg after:pointer-events-none after:absolute after:inset-0 after:text-center after:text-primary after:content-['@'] group-hover/link-arrow:after:text-primary-hover">
+          at
+        </span>
+        &nbsp;
+      </>
+    )
+  }{leadingText}<span class="relative inline-block pr-5.5 leading-5.5 whitespace-nowrap">
     {lastWord}
     <Icon
       aria-hidden="true"
       name={isInternal ? 'mingcute:arrow-right-fill' : 'mingcute:arrow-right-up-fill'}
       class:list={[
-        'absolute right-1 bottom-0 h-4 w-4 transition-transform duration-200 group-hocus/link-arrow:translate-x-1',
+        'absolute right-1 bottom-0.5 size-4 transition-transform duration-200 group-hocus/link-arrow:translate-x-1 motion-reduce:transition-none',
         !isInternal && 'group-hocus/link-arrow:-translate-y-1',
       ]}
     />

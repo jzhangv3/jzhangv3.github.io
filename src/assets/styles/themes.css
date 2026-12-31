@@ -12,10 +12,8 @@
   --primary-hover: var(--color-amber-600);
   --cursor-halo: rgba(from var(--color-yellow-200) r g b / 0.1);
 
-  ::selection {
-    background-color: var(--color-yellow-300);
-    color: black;
-  }
+  --selection: black;
+  --selection-bg: var(--color-yellow-300);
 }
 
 .dark {
@@ -30,8 +28,6 @@
   --primary-hover: var(--color-amber-300);
   --cursor-halo: rgba(from var(--color-yellow-800) r g b / 0.1);
 
-  ::selection {
-    background-color: black;
-    color: var(--color-yellow-300);
-  }
+  --selection: var(--color-yellow-300);
+  --selection-bg: black;
 }

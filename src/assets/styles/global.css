@@ -33,6 +33,9 @@ Global Color Palette ===== https://shadcn-svelte.com/themes ====
   --color-error: var(--error);
   --color-special: var(--special);
 
+  --color-selection: var(--selection);
+  --color-selection-bg: var(--selection-bg);
+
   --background-image-cursor-halo: radial-gradient(circle, var(--cursor-halo), transparent 70%);
 
   /* Clamp(### at 320px to ### at 1200px) */

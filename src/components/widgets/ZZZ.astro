@@ -1,18 +1,19 @@
 ---
 import { getImage } from 'astro:assets';
+
 import bangbooRaw from '~/assets/images/bangboo.gif';
 
 const bangboo = await getImage({
   src: bangbooRaw,
-  format: 'webp',
+  format: 'gif',
   width: 96,
-  quality: 80,
 });
 ---
 
 <bangboo-hover
   data-bangboo-hover
   class="group relative -m-8 inline-block p-8 data-hovered:text-text-bright lg:text-primary"
+  role="img"
   aria-label="ZZZ (Zenless Zone Zero)"
 >
   <span class="inline-block font-bold tracking-wide group-data-hovered:animate-jitter">ZZZ</span>

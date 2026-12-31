@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+
 import { getCanonical, getPublic } from '~/utils/permalinks';
 
 export const GET: APIRoute = () => {

@@ -1,51 +1,58 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-interface Props extends HTMLAttributes<'span'> {
-  date: string;
-  endDate?: string;
+import type { YearMonth } from '~/types';
+
+interface Props extends Omit<HTMLAttributes<'time'>, 'datetime' | 'children'> {
+  date: YearMonth;
+  endDate?: YearMonth | 'Present';
 }
 
 const YYYY_MM = /^\d{4}-(0[1-9]|1[0-2])$/;
-const LOCALE = 'en-US';
-const PRESENT_LABEL = 'Present';
 
-// Hoisted outside component execution so formatters are created once per build
-const shortFormatter = new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short', timeZone: 'UTC' });
-const longFormatter = new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'long', timeZone: 'UTC' });
+const formatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+});
 
-const format = (val: string, allowPresent = false) => {
-  const s = val.trim();
-  if (allowPresent && s.toLowerCase() === 'present') {
-    return { raw: '9999-99', display: PRESENT_LABEL, aria: PRESENT_LABEL };
-  }
-  if (!YYYY_MM.test(s)) {
-    throw new Error(`\x1b[31mInvalid date: "${val}". Expected "YYYY-MM"${allowPresent ? ' or "Present"' : ''}\x1b[0m`);
+function parseYearMonth(raw: string) {
+  const val = raw.trim();
+  if (!YYYY_MM.test(val)) {
+    throw new Error(`\x1b[31mInvalid date: "${raw}". Expected "YYYY-MM"\x1b[0m`);
   }
 
-  // Use UTC noon to avoid timezone shifts rolling the month backward
-  const parsedDate = new Date(`${s}-15T12:00:00Z`);
+  const year = +val.slice(0, 4);
+  const monthIndex = +val.slice(5, 7) - 1;
 
   return {
-    raw: s,
-    display: shortFormatter.format(parsedDate),
-    aria: longFormatter.format(parsedDate),
+    iso: val,
+    sortKey: year * 12 + monthIndex,
+    label: formatter.format(Date.UTC(year, monthIndex, 1)),
   };
-};
+}
 
 const { date, endDate, class: className, ...rest } = Astro.props;
 
-const start = format(date);
-const end = endDate ? format(endDate, true) : null;
+const start = parseYearMonth(date);
+const trimmedEnd = endDate?.trim();
+const isPresent = trimmedEnd?.toLowerCase() === 'present';
+const end = trimmedEnd && !isPresent ? parseYearMonth(trimmedEnd) : null;
 
-if (end && start.raw > end.raw) {
+if (end && start.sortKey > end.sortKey) {
   throw new Error(`\x1b[31mStart date ("${date}") cannot be after end date ("${endDate}")\x1b[0m`);
 }
-
-const displayRange = end ? `${start.display} – ${end.display}` : start.display;
-const ariaRange = end ? `${start.aria} – ${end.aria}` : start.aria;
 ---
 
-<span class={className} {...rest} aria-label={ariaRange}>
-  {displayRange}
-</span>
+{
+  !trimmedEnd ? (
+    <time datetime={start.iso} class={className} {...rest}>
+      {start.label}
+    </time>
+  ) : (
+    <span class:list={['inline-flex items-baseline', className]} {...rest}>
+      <time datetime={start.iso}>{start.label}</time>&nbsp;&ndash;&nbsp;
+      {end ? <time datetime={end.iso}>{end.label}</time> : <span>Present</span>}
+    </span>
+  )
+}

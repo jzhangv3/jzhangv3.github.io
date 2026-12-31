@@ -1,10 +1,14 @@
 ---
-import CardBase, { type OtherLink } from '~/components/widgets/CardBase.astro';
-import Date from '~/components/widgets/Date.astro';
-import LinkArrow from '~/components/ui/LinkArrow.astro';
-import Link from '~/components/widgets/Link.astro';
+import type { ComponentProps } from 'astro/types';
 import { Icon } from 'astro-icon/components';
 import { twMerge } from 'tailwind-merge';
+
+import LinkArrow from '~/components/ui/LinkArrow.astro';
+import CardBase, { type OtherLink } from '~/components/widgets/CardBase.astro';
+import Date from '~/components/widgets/Date.astro';
+import Link from '~/components/widgets/Link.astro';
+
+type DateProps = ComponentProps<typeof Date>;
 
 interface Props {
   class?: string;
@@ -13,8 +17,8 @@ interface Props {
   otherPositions?: string[];
   link: string;
   otherLinks?: OtherLink[];
-  startDate: string;
-  endDate: string;
+  startDate: DateProps['date'];
+  endDate: NonNullable<DateProps['endDate']>;
   description: string;
   tags?: string[];
 }
@@ -31,12 +35,14 @@ const {
   description,
   tags = [],
 } = Astro.props;
+
+const hasOtherLinks = otherLinks.length > 0;
 ---
 
 <CardBase class={twMerge('@xl:grid-cols-[minmax(10rem,2fr)_6fr]', className)}>
-  <header class="text-sm leading-5.5 font-medium uppercase">
+  <div class="text-sm/5.5 font-medium uppercase">
     <Date date={startDate} endDate={endDate} />
-  </header>
+  </div>
 
   <h3 class="leading-5.5 @xl:col-start-2">
     <LinkArrow href={link} header={position} content={company} insetBlock={true} />
@@ -45,43 +51,37 @@ const {
   <div class="flex flex-col gap-2 self-start @xl:col-start-2">
     {
       otherPositions.length > 0 && (
-        <div role="group" aria-label="Other positions" class="-mt-2.5 text-lg font-medium">
-          {otherPositions.map((otherPosition, index) => (
-            <span data-index={index} class="block leading-tight" aria-hidden="true">
-              {otherPosition}
-            </span>
+        <ul aria-label="Other positions" class="-mt-2.5 text-lg font-medium">
+          {otherPositions.map((otherPosition) => (
+            <li class="leading-tight">{otherPosition}</li>
           ))}
-        </div>
+        </ul>
       )
     }
 
     <p>{description}</p>
 
     {
-      otherLinks.length > 0 && (
-        <div class="flex flex-wrap gap-3">
+      hasOtherLinks && (
+        <ul aria-label="Project links" class="z-1 flex flex-wrap gap-3 font-medium @sm:col-span-full">
           {otherLinks.map((otherLink) => (
-            <Link
-              href={otherLink.href}
-              title={otherLink.name}
-              class="z-1 inline-flex items-center gap-1 py-0.5 text-sm font-medium"
-            >
-              <Icon name="mingcute:link-fill" class="size-4" />
-              <span>{otherLink.name}</span>
-            </Link>
+            <li>
+              <Link href={otherLink.href} title={otherLink.name} class="inline-flex items-center gap-1 py-0.5">
+                <Icon name={otherLink.icon || 'mingcute:link-fill'} class="size-4" aria-hidden="true" />
+                <span>{otherLink.name}</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )
     }
 
     {
       tags.length > 0 && (
-        <ul class="mt-0.5 flex flex-wrap gap-1.5 @md:mt-0 @md:gap-2">
+        <ul aria-label="Skills and technologies" class="mt-0.5 flex flex-wrap gap-1.5 @md:mt-0 @md:gap-2">
           {tags.map((tag) => (
-            <li>
-              <div class="rounded-full bg-primary-hover/6 px-2.5 py-1 text-xs font-medium text-primary @md:px-3 @md:py-1.5">
-                {tag}
-              </div>
+            <li class="rounded-full bg-primary-hover/6 px-2.5 py-1 text-xs font-medium text-primary @md:px-3 @md:py-1.5">
+              {tag}
             </li>
           ))}
         </ul>

@@ -9,34 +9,30 @@ interface Props {
 const { class: className, anchorClass } = Astro.props;
 ---
 
-<ol
-  data-card-group
-  class={twMerge(
-    'card-group group/cards @container relative flex flex-col gap-4',
-    '*:data-anchor-card:opacity-100 *:data-anchor-card:transition-opacity *:data-anchor-card:duration-(--duration-exit) *:data-anchor-card:ease-in',
-    'hover:*:data-anchor-card:not-hover:not-focus-within:opacity-60',
-    'focus-within:*:data-anchor-card:not-focus-within:opacity-60',
-    className
-  )}
->
+<div data-card-group class="card-group group/cards @container relative">
+  <ol
+    class={twMerge(
+      'flex flex-col gap-4 *:data-anchor-card:opacity-100 *:data-anchor-card:transition-opacity *:data-anchor-card:duration-(--duration-exit) *:data-anchor-card:ease-in focus-within:*:data-anchor-card:not-focus-within:opacity-60 hover:*:data-anchor-card:not-hover:not-focus-within:opacity-60',
+      className
+    )}
+  >
+    <slot />
+  </ol>
+
   <div
     aria-hidden="true"
     data-card-backdrop
     class={twMerge(
-      'card-backdrop pointer-events-none absolute -z-10 rounded-lg border-y border-t-white/10 border-b-black/10 bg-border/70',
-      'opacity-0 group-hover/cards:opacity-100 group-focus-within/cards:opacity-100',
-      'starting:group-hover/cards:opacity-0 starting:group-focus-within/cards:opacity-0',
+      'card-backdrop pointer-events-none absolute -z-10 rounded-lg border-y border-t-white/10 border-b-black/10 bg-border/70 opacity-0 group-focus-within/cards:opacity-100 group-hover/cards:opacity-100 starting:group-focus-within/cards:opacity-0 starting:group-hover/cards:opacity-0',
       anchorClass
     )}
   >
   </div>
-  <slot />
-</ol>
+</div>
 
 <style>
   .card-group {
     --duration-exit: calc(var(--default-transition-duration) + 200ms);
-
     anchor-scope: --active-card;
   }
 
@@ -46,7 +42,6 @@ const { class: className, anchorClass } = Astro.props;
 
   .card-backdrop {
     position-anchor: --active-card;
-
     transition:
       opacity var(--duration-exit) ease-in,
       inset var(--default-transition-duration) ease-out;

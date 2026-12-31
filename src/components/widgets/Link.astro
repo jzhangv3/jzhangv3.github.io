@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+
 import { getPermalink } from '~/utils/permalinks';
 
 interface Props extends HTMLAttributes<'a'> {
@@ -10,6 +11,8 @@ interface Props extends HTMLAttributes<'a'> {
   basic?: boolean;
 }
 
+// title -> both title & aria-label
+// label -> aria-label only
 const {
   href,
   class: className,
@@ -22,15 +25,16 @@ const {
 
 const resolvedHref = getPermalink(href);
 
-let resolvedLabel = isInternal ? label : label || title || '';
-if (!isInternal && !basic) {
-  if (!resolvedLabel) {
-    const slotText = (await Astro.slots.render('default')).replace(/<[^>]*>/g, '').trim();
-    resolvedLabel = `${slotText} (opens in a new tab)`;
-  } else {
-    resolvedLabel = `${resolvedLabel} (opens in a new tab)`;
-  }
-}
+// label for internal: label -> undefined
+// label for external: label -> title -> slot text (+ " (opens in a new tab)" unless basic)
+const resolvedLabel = await (async () => {
+  if (isInternal) return label;
+  if (basic) return label || title;
+
+  const base = label || title || (await Astro.slots.render('default')).replace(/<[^>]*>/g, '').trim();
+
+  return base ? `${base} (opens in a new tab)` : '';
+})();
 ---
 
 <a
