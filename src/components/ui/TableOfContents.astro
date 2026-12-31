@@ -39,9 +39,16 @@ const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, in
   <ul data-toc-links class="flex flex-col gap-2 pl-4"></ul>
   <svg
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 size-full overflow-visible"
+    class="pointer-events-none absolute inset-0 -left-1 size-full overflow-visible"
     preserveAspectRatio="none"
   >
+    <path
+      data-toc-track
+      fill="none"
+      class="stroke-outline"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
     <path
       data-toc-marker
       fill="none"
@@ -62,11 +69,12 @@ const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, in
       const contentSelector = nav.dataset.tocContentSelector;
       const content = contentSelector ? document.querySelector(contentSelector) : null;
       const list = nav.querySelector<HTMLUListElement>('[data-toc-links]');
+      const track = nav.querySelector<SVGPathElement>('[data-toc-track]');
       const path = nav.querySelector<SVGPathElement>('[data-toc-marker]');
       const headingSelector = nav.dataset.tocHeadingSelector;
       const linkClass = nav.dataset.tocLinkClass;
 
-      if (!content || !list || !path || !headingSelector || linkClass === undefined) {
+      if (!content || !list || !track || !path || !headingSelector || linkClass === undefined) {
         throw new Error('[TableOfContents] Could not find its content, heading list, or marker.');
       }
 
@@ -171,6 +179,7 @@ const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, in
           previousX = x;
         });
 
+        track.setAttribute('d', pathData);
         updateMarker();
       };
 
