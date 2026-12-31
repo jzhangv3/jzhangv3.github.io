@@ -29,7 +29,7 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.3",
+    "astro": "^7.5.5",
     "astro-icon": "^1.2.0",
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
@@ -45,15 +45,15 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.15.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-css-order": "^2.2.0",
-    "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.79.0"
   }
 }

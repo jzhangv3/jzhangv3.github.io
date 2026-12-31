@@ -11,13 +11,9 @@ export default {
   arrowParens: 'always',
 
   tailwindStylesheet: './src/assets/styles/global.css',
+  tailwindFunctions: ['twMerge'],
 
-  plugins: [
-    'prettier-plugin-astro',
-    'prettier-plugin-organize-imports',
-    'prettier-plugin-css-order',
-    'prettier-plugin-tailwindcss',
-  ],
+  plugins: ['prettier-plugin-astro', 'prettier-plugin-css-order', 'prettier-plugin-tailwindcss'],
 
   overrides: [{ files: '*.astro', options: { parser: 'astro' }, printWidth: 1200 }],
 };
