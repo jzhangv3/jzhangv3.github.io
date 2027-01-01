@@ -11,6 +11,7 @@ import Intersect from '~/components/common/Intersect.astro';
 import Metadata from '~/components/common/Metadata.astro';
 import SiteVerification from '~/components/common/SiteVerification.astro';
 import CursorHalo from '~/components/widgets/CursorHalo.astro';
+import Link from '~/components/widgets/Link.astro';
 import type { MetadataType } from '~/types';
 import { getPublic } from '~/utils/permalinks';
 
@@ -47,12 +48,12 @@ const { metadata = {}, class: className = '' } = Astro.props;
       className
     )}
   >
-    <a
+    <Link
       href="#content"
       class="sr-only z-50 rounded-lg bg-bg focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:p-2"
     >
       Skip to content
-    </a>
+    </Link>
     <CursorHalo />
     <slot />
     <Intersect />

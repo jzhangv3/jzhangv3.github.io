@@ -3,48 +3,56 @@ import type { HTMLAttributes } from 'astro/types';
 
 import { getPermalink } from '~/utils/permalinks';
 
+/**
+ * Accessible link wrapper that strips redundant `title` and `aria-label` attributes
+ * and appends new-tab announcements for external links.
+ *
+ * | Link Type | Target   | Unique `title`? | `title` attr | `aria-label` attr                        |
+ * | --------- | -------- | --------------- | ------------ | ---------------------------------------- |
+ * | Text      | Internal | No              | `undefined`  | `undefined`                              |
+ * | Text      | Internal | Yes             | `{title}`    | `{content} ({title})`                    |
+ * | Text      | External | No              | `undefined`  | `{content} (open on new tab)`            |
+ * | Text      | External | Yes             | `{title}`    | `{content} ({title}; open on new tab)`   |
+ * | Icon-only | Internal | Yes             | `{title}`    | `{title}`                                |
+ * | Icon-only | External | Yes             | `{title}`    | `{title} (open on new tab)`              |
+ * | Icon-only | External | No              | `undefined`  | `open on new tab`                        |
+ */
 interface Props extends HTMLAttributes<'a'> {
   href: string;
   isInternal?: boolean;
   title?: string | null;
-  label?: string | null;
-  basic?: boolean;
 }
 
-// title -> both title & aria-label
-// label -> aria-label only
-const {
-  href,
-  class: className,
-  isInternal = !/^(https?:\/\/|mailto:|tel:)/.test(href),
-  title = '',
-  label = '',
-  basic = false,
-  ...rest
-} = Astro.props;
+const { href, isInternal = !/^(https?:\/\/|mailto:|tel:)/i.test(href), title, ...rest } = Astro.props;
 
-const resolvedHref = getPermalink(href);
+const slotContent = await Astro.slots.render('default');
+const content = slotContent
+  .replace(/<[^>]*>/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
 
-// label for internal: label -> undefined
-// label for external: label -> title -> slot text (+ " (opens in a new tab)" unless basic)
-const resolvedLabel = await (async () => {
-  if (isInternal) return label;
-  if (basic) return label || title;
+const cleanTitle = title?.trim() || undefined;
+const hasDifferentTitle = Boolean(cleanTitle && cleanTitle.toLowerCase() !== content.toLowerCase());
 
-  const base = label || title || (await Astro.slots.render('default')).replace(/<[^>]*>/g, '').trim();
+let resolvedLabel: string | undefined;
 
-  return base ? `${base} (opens in a new tab)` : '';
-})();
+if (content) {
+  const suffixParts = [...(hasDifferentTitle ? [cleanTitle!] : []), ...(!isInternal ? ['open on new tab'] : [])];
+
+  if (suffixParts.length > 0) {
+    resolvedLabel = `${content} (${suffixParts.join('; ')})`;
+  }
+} else if (cleanTitle || !isInternal) {
+  resolvedLabel = cleanTitle ? (isInternal ? cleanTitle : `${cleanTitle} (open on new tab)`) : 'open on new tab';
+}
 ---
 
 <a
-  class={className}
-  href={resolvedHref}
-  rel={!isInternal ? 'noopener noreferrer' : undefined}
-  target={!isInternal ? '_blank' : undefined}
-  title={title || undefined}
-  aria-label={resolvedLabel || undefined}
+  href={getPermalink(href)}
+  rel={isInternal ? undefined : 'noopener noreferrer'}
+  target={isInternal ? undefined : '_blank'}
+  title={hasDifferentTitle ? cleanTitle : undefined}
+  aria-label={resolvedLabel}
   {...rest}
->
-  <slot />
-</a>
+  set:html={slotContent}
+/>

@@ -13,20 +13,12 @@ interface Props extends HTMLAttributes<'a'> {
   insetBlock?: boolean;
 }
 
-const {
-  header = '',
-  content = '',
-  href,
-  isInternal = !href.toLowerCase().startsWith('http'),
-  insetBlock = false,
-  class: className,
-  ...rest
-} = Astro.props;
+const { header = '', content = '', href, isInternal, insetBlock = false, class: className, ...rest } = Astro.props;
 
 const cleanHeader = header.trim();
 const cleanContent = content.trim();
 const hasBoth = Boolean(cleanHeader && cleanContent);
-const resolvedLabel = [cleanHeader, cleanContent].filter(Boolean).join(' at ');
+const resolvedIsInternal = isInternal ?? !/^(https?:\/\/|mailto:|tel:)/i.test(href);
 
 const textBeforeLastWord = hasBoth ? cleanContent : cleanHeader || cleanContent;
 const splitIdx = textBeforeLastWord.lastIndexOf(' ') + 1;
@@ -38,7 +30,6 @@ const lastWord = textBeforeLastWord.slice(splitIdx);
   href={href}
   class={twMerge('group/link-arrow text-lg/tight font-semibold', className)}
   isInternal={isInternal}
-  label={resolvedLabel}
   {...rest}
 >
   {insetBlock && <span class="absolute -inset-1 hidden md:block" aria-hidden="true" />}
@@ -56,10 +47,10 @@ const lastWord = textBeforeLastWord.slice(splitIdx);
     {lastWord}
     <Icon
       aria-hidden="true"
-      name={isInternal ? 'mingcute:arrow-right-fill' : 'mingcute:arrow-right-up-fill'}
+      name={resolvedIsInternal ? 'mingcute:arrow-right-fill' : 'mingcute:arrow-right-up-fill'}
       class:list={[
         `absolute right-1 bottom-0.5 size-4 transition-transform duration-200 group-hocus/link-arrow:translate-x-1 motion-reduce:transition-none`,
-        !isInternal && 'group-hocus/link-arrow:-translate-y-1',
+        !resolvedIsInternal && 'group-hocus/link-arrow:-translate-y-1',
       ]}
     />
   </span>
