@@ -41,7 +41,7 @@ const {
 let resolvedImage: ImageMetadata | undefined;
 
 if (image) {
-  const globKey = image.replace(/^~\/assets\/images\//, '/src/assets/images/');
+  const globKey = image.replace(/^~?\/(?:src\/)?assets\/images\//, '/src/assets/images/');
   resolvedImage = localImages[globKey]?.default;
 
   if (!resolvedImage) {
@@ -101,13 +101,20 @@ const hasOtherLinks = otherLinks.length > 0;
 
   <div
     class={twMerge(
-      `relative -z-1 mt-1 flex aspect-video w-full max-w-100 items-center justify-center self-start overflow-hidden rounded-md border-2 border-border bg-border/50 text-center font-bold group-hocus/card:border-outline @sm:col-start-1 @sm:mt-0 @xl:row-span-2 @xl:row-start-1 @xl:mt-1`,
+      `relative -z-1 mt-1 flex aspect-video w-full max-w-100 items-center justify-center self-start overflow-hidden rounded-md border-2 border-border bg-border/50 text-center font-bold opacity-95 group-hover/card:border-outline @sm:col-start-1 @sm:mt-0 @xl:row-span-2 @xl:row-start-1 @xl:mt-1`,
       hasOtherLinks ? '@sm:row-start-4' : '@sm:row-start-3'
     )}
   >
     {
       resolvedImage ? (
-        <Image src={resolvedImage} alt={imageAlt} width={400} class="size-full object-cover" />
+        <Image
+          src={resolvedImage}
+          alt={imageAlt}
+          width={640}
+          height={360}
+          format="webp"
+          class="size-full object-cover"
+        />
       ) : (
         <span class="select-none" aria-hidden="true">
           Not Available
