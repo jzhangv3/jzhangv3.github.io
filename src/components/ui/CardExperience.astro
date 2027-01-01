@@ -40,13 +40,13 @@ const hasOtherLinks = otherLinks.length > 0;
 ---
 
 <CardBase class={twMerge('@xl:grid-cols-[minmax(10rem,2fr)_6fr]', className)}>
-  <div class="text-sm/5.5 font-medium uppercase">
-    <Date date={startDate} endDate={endDate} />
-  </div>
-
   <h3 class="leading-5.5 @xl:col-start-2">
     <LinkArrow href={link} header={position} content={company} insetBlock={true} />
   </h3>
+
+  <div class="order-first text-sm/5.5 font-medium uppercase @xl:order-0 @xl:col-start-1 @xl:row-start-1">
+    <Date date={startDate} endDate={endDate} />
+  </div>
 
   <div class="flex flex-col gap-2 self-start @xl:col-start-2">
     {

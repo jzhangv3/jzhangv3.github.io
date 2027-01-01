@@ -1,8 +1,8 @@
 [
   {
     "id": "330-docs",
-    "order": 1,
     "title": "330 Docs",
+    "endDate": "2026-08",
     "image": "/images/330-docs.png",
     "imageAlt": "330 Docs Search preview",
     "link": "https://github.io",
@@ -11,20 +11,19 @@
   },
   {
     "id": "smartcheckout",
-    "order": 2,
     "title": "SmartCheckout",
-    "builtAt": "BitCamp 2026",
+    "endDate": "2026-04",
+    "builtAt": "BitCamp",
     "image": "/images/smart-checkout.png",
     "imageAlt": "SmartCheckout Chrome Extension preview",
     "link": "https://devpost.com",
-    "description": "Created a Chrome Extension for BitCamp 2026 that finds optimal pricing and payment methods in under a second using a local digital wallet and live page monitoring.",
+    "description": "Created a Chrome Extension for BitCamp hackathon that finds optimal pricing and payment methods in under a second using a local digital wallet and live page monitoring.",
     "tags": ["Chrome Web Store", "HTML/CSS", "JavaScript"]
   },
   {
     "id": "campus-coder-crew",
-    "order": 3,
     "title": "Campus Coder Crew Website",
-    "builtAt": "CCC Club",
+    "endDate": "2025-08",
     "image": "/images/campus-coder-crew.png",
     "imageAlt": "Campus Coder Crew Website preview",
     "link": "https://campuscoderscrew.com",
@@ -33,8 +32,8 @@
   },
   {
     "id": "chatroom",
-    "order": 4,
     "title": "Chatroom",
+    "endDate": "2025-05",
     "image": "/images/chatroom.png",
     "imageAlt": "Raspberry Pi Chatroom Application preview",
     "link": "https://github.com",

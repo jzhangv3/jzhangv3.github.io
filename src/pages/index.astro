@@ -12,10 +12,12 @@ import Link from '~/components/widgets/Link.astro';
 import ZZZ from '~/components/widgets/ZZZ.astro';
 import Layout from '~/layouts/Layout.astro';
 
-const experiences = (await getCollection('experiences')).sort((a, b) =>
-  b.data.startDate.localeCompare(a.data.startDate)
-);
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+function sortByEndDate<T extends { data: { endDate: string } }>(entries: T[]) {
+  return entries.toSorted((a, b) => (b.data.endDate > a.data.endDate ? 1 : b.data.endDate < a.data.endDate ? -1 : 0));
+}
+
+const experiences = sortByEndDate(await getCollection('experiences'));
+const projects = sortByEndDate(await getCollection('projects'));
 ---
 
 <Layout metadata={{ title: 'Jimmy Zhang', useTitleTemplate: false }}>

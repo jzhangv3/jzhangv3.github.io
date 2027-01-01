@@ -16,7 +16,7 @@
     "check:eslint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "check:prettier": "prettier --cache --check --ignore-unknown .",
     "cspell": "cspell lint --no-progress --no-must-find-files \"**/*.{js,ts,jsx,tsx,astro,md,mdx,json,css}\"",
-    "cspell:add": ": > project-words.txt && pnpm cspell --words-only --unique --no-progress --no-must-find-files | sort -f > project-words.txt",
+    "cspell:add": ": > project-words.txt && pnpm -s cspell --words-only --no-progress --no-must-find-files | tr '[:upper:]' '[:lower:]' | sort -u > project-words.txt",
     "fix": "pnpm fix:eslint && pnpm fix:prettier",
     "fix:eslint": "eslint --cache --fix --no-warn-ignored .",
     "fix:prettier": "prettier --cache -w --ignore-unknown .",
