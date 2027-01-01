@@ -9,6 +9,7 @@ import CardProject from '~/components/ui/CardProject.astro';
 import LinkArrow from '~/components/ui/LinkArrow.astro';
 import TableOfContents from '~/components/ui/TableOfContents.astro';
 import Link from '~/components/widgets/Link.astro';
+import StickyHeader from '~/components/widgets/StickyHeader.astro';
 import ZZZ from '~/components/widgets/ZZZ.astro';
 import Layout from '~/layouts/Layout.astro';
 
@@ -25,8 +26,8 @@ const projects = sortByEndDate(await getCollection('projects'));
     <aside
       class="flex w-full scrollbar-none flex-col gap-4 px-side-padding lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-20"
     >
-      <h1 class="text-header leading-none font-bold tracking-tight">
-        <Link href="/">Jimmy Zhang</Link>
+      <h1 class="text-header leading-none tracking-tight">
+        <Link href="/" class="font-bold">Jimmy Zhang</Link>
       </h1>
       <subtitle class="text-lg font-medium text-text-bright lg:text-xl">Frontend Engineer</subtitle>
       <p class="max-w-64">I collect various design patterns scattered throughout the web.</p>
@@ -44,30 +45,24 @@ const projects = sortByEndDate(await getCollection('projects'));
       </div>
     </aside>
     <main id="content" class="flex w-full flex-col gap-16 px-side-padding max-lg:mt-16 lg:overflow-y-auto lg:py-20">
-      <section id="about" class="flex flex-col gap-4">
-        <h2
-          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text-bright uppercase backdrop-blur-md lg:sr-only"
-        >
-          About
-        </h2>
+      <section id="about" class="relative flex flex-col gap-4">
+        <StickyHeader title="About" />
         <p>
           Hello, I'm Jimmy Zhang and I like to clean designs, whether it be user interfaces or underlying code
           architecture. I spend my time exploring design patterns and engineering principles to build solutions that are
           intuitive, maintainable, and built to last.
         </p>
         <p>
-          Currently, I'm a Computer Science and Robotic undergraduate student at the <Link
-            href="https://umd.edu/"
-            class="font-medium">University of Maryland, College Park</Link
+          Currently, I'm a Computer Science and Robotic undergraduate student at the <Link href="https://umd.edu/"
+            >University of Maryland, College Park</Link
           >. In addition to my academic pursuits, I actively contribute to open-source tools that I use often like <Link
             href="https://jupiterp.com"
-            class="font-medium"
           >
             Jupiterp</Link
           >, a UMD course planner.
         </p>
         <p>
-          In the past, I had the opportunity to intern at <Link href="https://www.ssaihq.com/" class="font-medium"
+          In the past, I had the opportunity to intern at <Link href="https://www.ssaihq.com/"
             >Science Systems and Applications Inc (SSAI)</Link
           >, where I developed my research practicum project comparing different interpolation methods to map air
           quality and pollen levels. Furthermore, I have competed in several hackathons to collaborate with peers and
@@ -77,12 +72,8 @@ const projects = sortByEndDate(await getCollection('projects'));
           In my spare time, I enjoy playing badminton, and catching up on some <ZZZ />
         </p>
       </section>
-      <section id="experience" class="flex flex-col gap-4">
-        <h2
-          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text-bright uppercase backdrop-blur-md lg:sr-only"
-        >
-          Experience
-        </h2>
+      <section id="experience" class="relative flex flex-col gap-4">
+        <StickyHeader title="Experience" />
         <CardGroup>
           {
             experiences.map(({ data: experience }) => (
@@ -106,12 +97,8 @@ const projects = sortByEndDate(await getCollection('projects'));
           <LinkArrow href="/resume.pdf" header="View Full Résumé" />
         </div>
       </section>
-      <section id="projects" class="flex flex-col gap-4">
-        <h2
-          class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text-bright uppercase backdrop-blur-md lg:sr-only"
-        >
-          Projects
-        </h2>
+      <section id="projects" class="relative flex flex-col gap-4">
+        <StickyHeader title="Projects" />
         <CardGroup>
           {
             projects.map(({ data: project }) => (

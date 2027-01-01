@@ -1,0 +1,86 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<span data-sticky-sentinel aria-hidden="true" class="pointer-events-none absolute top-0 left-0 size-px lg:hidden"
+></span>
+<h2
+  data-sticky-header
+  class="sticky top-0 z-10 -mx-side-padding -mb-3 px-side-padding py-3 font-bold tracking-wider text-text-bright uppercase backdrop-blur-md transition-colors duration-200 data-stuck:bg-bg/50 lg:sr-only"
+>
+  {title}
+</h2>
+
+<script>
+  import { getScrollRoot, observeIntersection } from '~/utils/scrollObserver';
+
+  function initStickyHeaders() {
+    const headers = document.querySelectorAll<HTMLElement>('[data-sticky-header]');
+    if (!headers.length) return null;
+
+    let observedRoot: Element | null | undefined;
+    let cleanups: (() => void)[] = [];
+
+    const setupObservers = () => {
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        if (cleanups.length) {
+          cleanups.forEach((cleanup) => cleanup());
+          cleanups = [];
+          observedRoot = undefined;
+        }
+        return;
+      }
+
+      const root = getScrollRoot(headers[0]);
+      if (root === observedRoot) return;
+
+      cleanups.forEach((cleanup) => cleanup());
+      cleanups = [];
+      observedRoot = root;
+
+      headers.forEach((header) => {
+        const sentinel = header.previousElementSibling;
+        if (!sentinel?.hasAttribute('data-sticky-sentinel')) return;
+
+        cleanups.push(
+          observeIntersection(
+            sentinel,
+            (entry) => {
+              const rootTop = entry.rootBounds?.top ?? 0;
+              const isStuck = !entry.isIntersecting && entry.boundingClientRect.bottom <= rootTop;
+              header.toggleAttribute('data-stuck', isStuck);
+            },
+            { root }
+          )
+        );
+      });
+    };
+
+    setupObservers();
+
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(setupObservers, 150);
+    };
+
+    window.addEventListener('resize', onResize, { passive: true });
+
+    return () => {
+      clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
+      cleanups.forEach((cleanup) => cleanup());
+    };
+  }
+
+  let destroy = initStickyHeaders();
+
+  document.addEventListener('astro:before-swap', () => destroy?.());
+  document.addEventListener('astro:after-swap', () => {
+    destroy = initStickyHeaders();
+  });
+</script>

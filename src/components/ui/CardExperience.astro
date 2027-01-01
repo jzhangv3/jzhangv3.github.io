@@ -63,7 +63,7 @@ const hasOtherLinks = otherLinks.length > 0;
 
     {
       hasOtherLinks && (
-        <ul aria-label="Project links" class="z-1 flex flex-wrap gap-3 font-medium @sm:col-span-full">
+        <ul aria-label="Project links" class="z-1 flex flex-wrap gap-3 @sm:col-span-full">
           {otherLinks.map((otherLink) => (
             <li>
               <Link href={otherLink.href} class="inline-flex items-center gap-1 py-0.5">

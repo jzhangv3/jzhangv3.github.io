@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { twMerge } from 'tailwind-merge';
 
 import { getPermalink } from '~/utils/permalinks';
 
@@ -23,11 +24,12 @@ interface Props extends HTMLAttributes<'a'> {
   title?: string | null;
 }
 
-const { href, isInternal = !/^(https?:\/\/|mailto:|tel:)/i.test(href), title, ...rest } = Astro.props;
+const { href, isInternal = !/^(https?:\/\/|mailto:|tel:)/i.test(href), title, class: className, ...rest } = Astro.props;
 
 const slotContent = await Astro.slots.render('default');
 const content = slotContent
   .replace(/<[^>]*>/g, '')
+  .replace(/&nbsp;/g, ' ')
   .replace(/\s+/g, ' ')
   .trim();
 
@@ -54,5 +56,6 @@ if (content) {
   title={hasDifferentTitle ? cleanTitle : undefined}
   aria-label={resolvedLabel}
   {...rest}
+  class={twMerge('font-medium', className)}
   set:html={slotContent}
 />

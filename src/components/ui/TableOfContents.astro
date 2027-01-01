@@ -62,8 +62,11 @@ const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, in
 </nav>
 
 <script>
+  import { getScrollRoot, observeIntersection } from '~/utils/scrollObserver';
+
   document.querySelectorAll<HTMLElement>('[data-toc]').forEach((nav) => {
     let stop: (() => void) | undefined;
+    let observedScrollRoot: Element | null | undefined;
 
     const start = () => {
       const contentSelector = nav.dataset.tocContentSelector;
@@ -82,6 +85,7 @@ const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, in
         .split(', ')
         .map((selector) => `:scope > ${selector}`)
         .join(', ');
+
       const sectionHeadings = new Map<HTMLElement, HTMLElement>();
       content.querySelectorAll<HTMLElement>('section').forEach((section) => {
         const heading = section.querySelector<HTMLElement>(directHeadingSelector);
@@ -131,22 +135,27 @@ const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, in
 
       const activeSections = new Set<HTMLElement>();
       const linkDistances = new Map<HTMLAnchorElement, { start: number; end: number }>();
+      let cachedTotalLength = 0;
 
       const updateMarker = () => {
-        const totalLength = path.getTotalLength();
-        let start = totalLength;
+        if (activeSections.size === 0) {
+          path.style.display = 'none';
+          return;
+        }
+
+        let start = cachedTotalLength;
         let end = 0;
 
-        activeSections.forEach((section) => {
+        for (const section of activeSections) {
           const link = sectionLinks.get(section);
           const distances = link ? linkDistances.get(link) : undefined;
-          if (!distances) return;
-          start = Math.min(start, distances.start);
-          end = Math.max(end, distances.end);
-        });
+          if (!distances) continue;
+          if (distances.start < start) start = distances.start;
+          if (distances.end > end) end = distances.end;
+        }
 
-        path.style.display = activeSections.size > 0 ? 'inline' : 'none';
-        path.setAttribute('stroke-dasharray', `1 ${start} ${Math.max(0, end - start)} ${totalLength}`);
+        path.style.display = 'inline';
+        path.setAttribute('stroke-dasharray', `1 ${start} ${Math.max(0, end - start)} ${cachedTotalLength}`);
       };
 
       const drawMarker = () => {
@@ -180,49 +189,71 @@ const headingSelector = Array.from({ length: endDepth - startDepth + 1 }, (_, in
         });
 
         track.setAttribute('d', pathData);
+        cachedTotalLength = path.getTotalLength();
         updateMarker();
       };
 
-      const intersectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const section = entry.target as HTMLElement;
-          const link = sectionLinks.get(section);
-          if (!link) return;
+      const scrollRoot = getScrollRoot(content);
+      observedScrollRoot = scrollRoot;
+      const cleanups: (() => void)[] = [];
 
-          if (entry.isIntersecting) {
-            activeSections.add(section);
-            link.setAttribute('aria-current', 'location');
-          } else {
-            activeSections.delete(section);
-            link.removeAttribute('aria-current');
-          }
-        });
-        updateMarker();
+      sectionLinks.forEach((link, section) => {
+        const unobserve = observeIntersection(
+          section,
+          (entry) => {
+            if (entry.isIntersecting) {
+              if (!activeSections.has(section)) {
+                activeSections.add(section);
+                link.setAttribute('aria-current', 'location');
+                updateMarker();
+              }
+            } else if (activeSections.delete(section)) {
+              link.removeAttribute('aria-current');
+              updateMarker();
+            }
+          },
+          { root: scrollRoot }
+        );
+        cleanups.push(unobserve);
       });
-      const resizeObserver = new ResizeObserver(drawMarker);
 
-      sectionLinks.forEach((_, section) => intersectionObserver.observe(section));
+      const resizeObserver = new ResizeObserver(drawMarker);
       resizeObserver.observe(nav);
       drawMarker();
 
       return () => {
-        intersectionObserver.disconnect();
+        cleanups.forEach((fn) => fn());
         resizeObserver.disconnect();
         list.replaceChildren();
+        activeSections.clear();
         path.style.display = 'none';
+        observedScrollRoot = undefined;
       };
     };
 
-    const checkVisibility = () => {
-      const visible = !nav.hidden && nav.getClientRects().length > 0 && getComputedStyle(nav).display !== 'none';
+    const handleScrollRootResize = () => {
+      if (!stop || !nav.isConnected || nav.getClientRects().length === 0) return;
+
+      const contentSelector = nav.dataset.tocContentSelector;
+      const content = contentSelector ? document.querySelector(contentSelector) : null;
+      if (content && getScrollRoot(content) !== observedScrollRoot) {
+        stop();
+        stop = start();
+      }
+    };
+
+    const visibilityObserver = new ResizeObserver((entries) => {
+      const { width, height } = entries[0].contentRect;
+      const visible = width > 0 || height > 0;
+
       if (visible && !stop) stop = start();
       else if (!visible && stop) {
         stop();
         stop = undefined;
       }
-    };
+    });
 
-    window.addEventListener('resize', checkVisibility);
-    checkVisibility();
+    visibilityObserver.observe(nav);
+    window.addEventListener('resize', handleScrollRootResize);
   });
 </script>
