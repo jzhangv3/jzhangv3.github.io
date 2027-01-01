@@ -5,7 +5,7 @@ export const SITE: SiteType = {
   site: 'https://jzhangv3.github.io',
   base: '/',
   trailingSlash: 'ignore',
-  googleSiteVerificationId: 'fGNZs8TlhmprZRNsvKVOp4ZPHQCcQ3EQvGt4VP7H1eY',
+  googleSiteVerificationId: 'nhFnsxuJEp2EbNpu9vOhwXSPMiDB6UAM0qiaVXuU3ow',
   googleAnalytics: null,
   date: new Date().toISOString().slice(0, 10),
 };
