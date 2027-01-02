@@ -8,46 +8,68 @@ const {
   canonical = String(getCanonical(String(Astro.url.pathname))),
   useTitleTemplate = DEFAULT_METADATA.useTitleTemplate,
   description = DEFAULT_METADATA.description,
+  keywords = DEFAULT_METADATA.keywords,
   robots = DEFAULT_METADATA.robots,
   openGraph = DEFAULT_METADATA.openGraph,
 } = Astro.props as Partial<MetadataType>;
 
-// 1. Determine Title (Apply template configured HERE if not ignored)
-const formattedTitle = title
-  ? useTitleTemplate
-    ? title + ' | ' + DEFAULT_METADATA.title
-    : title
-  : DEFAULT_METADATA.title;
+// 1. Prevent duplicate titles
+const formattedTitle =
+  title && title !== DEFAULT_METADATA.title && useTitleTemplate
+    ? `${title} | ${DEFAULT_METADATA.title}`
+    : title || DEFAULT_METADATA.title;
 
-// 2. Parse Robots settings into a standard string
-const robotsValue = [
-  (robots.index ?? DEFAULT_METADATA.robots?.index ?? true) ? 'index' : 'noindex',
-  (robots.follow ?? DEFAULT_METADATA.robots?.follow ?? true) ? 'follow' : 'nofollow',
-]
-  .filter(Boolean)
-  .join(', ');
+// 2. Safely merge robots directives
+const isIndex = robots?.index ?? DEFAULT_METADATA.robots?.index ?? true;
+const isFollow = robots?.follow ?? DEFAULT_METADATA.robots?.follow ?? true;
+const robotsValue = `${isIndex ? 'index' : 'noindex'}, ${isFollow ? 'follow' : 'nofollow'}`;
 
-// 3. Parse Open Graph image URL if provided
-const image: { url: string } | null = openGraph.images?.[0] || DEFAULT_METADATA.openGraph.images?.[0] || null;
+// 3. Safely resolve Open Graph & Image data
+const ogType = openGraph?.type || DEFAULT_METADATA.openGraph?.type || 'website';
+const ogSiteName = openGraph?.site_name || DEFAULT_METADATA.openGraph?.site_name;
+const ogLocale = openGraph?.locale || DEFAULT_METADATA.openGraph?.locale || 'en_US';
+
+const image = openGraph?.images?.[0] || DEFAULT_METADATA.openGraph?.images?.[0] || null;
+const resolvedImageUrl = image?.url ? new URL(image.url, Astro.site || Astro.url).toString() : null;
 ---
 
 <!-- Standard Meta Tags -->
 <title>{formattedTitle}</title>
-<meta name="description" content={description} />
+{description && <meta name="description" content={description} />}
+{keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
 <meta name="robots" content={robotsValue} />
-<link rel="canonical" href={canonical} />
+{isIndex && canonical && <link rel="canonical" href={canonical} />}
+{DEFAULT_METADATA.author && <meta name="author" content={DEFAULT_METADATA.author} />}
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content={openGraph.type || 'website'} />
+<meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={formattedTitle} />
-<meta property="og:description" content={description} />
-{image && <meta property="og:image" content={new URL(image.url, Astro.url)} />}
-{openGraph.site_name && <meta property="og:site_name" content={openGraph.site_name} />}
+{description && <meta name="description" content={description} />}
+<meta property="og:locale" content={ogLocale} />
+{ogSiteName && <meta property="og:site_name" content={ogSiteName} />}
 
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonical} />
-<meta property="twitter:title" content={formattedTitle} />
-<meta property="twitter:description" content={description} />
-{image && <meta property="twitter:image" content={new URL(image.url, Astro.url)} />}
+{
+  resolvedImageUrl && (
+    <>
+      <meta property="og:image" content={resolvedImageUrl} />
+      {image?.alt && <meta property="og:image:alt" content={image.alt} />}
+      {image?.width && <meta property="og:image:width" content={String(image.width)} />}
+      {image?.height && <meta property="og:image:height" content={String(image.height)} />}
+    </>
+  )
+}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content={resolvedImageUrl ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={formattedTitle} />
+{description && <meta name="twitter:description" content={description} />}
+
+{
+  resolvedImageUrl && (
+    <>
+      <meta property="twitter:image" content={resolvedImageUrl} />
+      {image?.alt && <meta property="twitter:image:alt" content={image.alt} />}
+    </>
+  )
+}

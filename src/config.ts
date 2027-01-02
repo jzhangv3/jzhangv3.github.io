@@ -12,20 +12,23 @@ export const SITE: SiteType = {
 
 export const METADATA: MetadataType = {
   title: SITE.name,
+  author: 'Jimmy Zhang',
   useTitleTemplate: true,
-  description:
-    '🚀 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs.',
+  description: 'Personal Website of Jimmy Zhang | Frontend Software Engineer based in Maryland, USA',
+  keywords: ['Jimmy Zhang', 'Software Engineer', 'Frontend Development', 'Web Development', 'Astro', 'Svelte'],
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
     site_name: SITE.name,
+    locale: 'en_US',
     images: [
       {
-        url: '~/assets/images/default.png',
+        url: `${SITE.site}/og-image.png`,
         width: 1200,
-        height: 628,
+        height: 630,
+        alt: 'Jimmy Zhang, Frontend Software Engineer',
       },
     ],
     type: 'website',

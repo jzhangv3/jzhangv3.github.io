@@ -10,19 +10,23 @@ export interface SiteType {
 
 export interface MetadataType {
   title: string;
+  author: string;
   useTitleTemplate: boolean;
   canonical?: string;
   description: string;
+  keywords: string[];
   robots: {
     index: boolean;
     follow: boolean;
   };
   openGraph: {
     site_name: string;
+    locale?: string;
     images: {
       url: string;
       width: number;
       height: number;
+      alt?: string;
     }[];
     type: string;
   };
